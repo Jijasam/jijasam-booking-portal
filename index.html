@@ -502,7 +502,65 @@ BVN services, subject to official authorization.
 </div>
 </div>
 </section>
+<section class="container" id="nin-bvn">
+<div class="card">
 
+<h2>NIN & BVN Assistance</h2>
+
+<p class="section-intro">
+Request assistance with available NIN and BVN services.
+Complete the form below and our team will contact you.
+</p>
+
+<form id="identityForm">
+
+<label>Full Name</label>
+<input type="text" id="identityName" required>
+
+<label>Phone Number</label>
+<input type="tel" id="identityPhone" required>
+
+<label>Email Address (Optional)</label>
+<input type="email" id="identityEmail">
+
+<label>Select Service Category</label>
+<select id="identityCategory" required>
+<option value="">Choose NIN or BVN</option>
+<option value="NIN">NIN Services</option>
+<option value="BVN">BVN Services</option>
+</select>
+
+<label>Service Required</label>
+<select id="identityService" required>
+<option value="">First select NIN or BVN above</option>
+</select>
+
+<label>Location</label>
+<input type="text" id="identityLocation"
+placeholder="Enter your location" required>
+
+<label>Additional Information</label>
+<textarea id="identityDetails"
+placeholder="Describe the assistance you need"></textarea>
+
+<p class="note">
+IMPORTANT: Do not enter your full NIN, BVN, OTP,
+bank PIN or password. Services are subject to
+official authorization and applicable regulations.
+</p>
+
+<button type="submit">
+SEND NIN/BVN REQUEST ON WHATSAPP
+</button>
+
+</form>
+
+<p class="note">
+After WhatsApp opens, press SEND to deliver your request.
+</p>
+
+</div>
+</section>
 <section class="container" id="booking">
 
 <div class="card">
@@ -631,6 +689,7 @@ All Rights Reserved.
 <script>
 
 document.getElementById("bookingForm")
+    
 .addEventListener("submit", function(e) {
 
 e.preventDefault();
@@ -665,7 +724,40 @@ window.open(
 );
 
 });
+const identityCategory = document.getElementById("identityCategory");
+const identityService = document.getElementById("identityService");
 
+identityCategory.addEventListener("change", function() {
+
+    const ninServices = [
+        "NIN Validation",
+        "NIN Name Correction",
+        "NIN Date of Birth Correction",
+        "NIN Address Correction",
+        "Other NIN Service"
+    ];
+
+    const bvnServices = [
+        "BVN Validation",
+        "BVN Name Correction",
+        "BVN Date of Birth Correction",
+        "Other BVN Service"
+    ];
+
+    const services = this.value === "NIN" ? ninServices :
+                     this.value === "BVN" ? bvnServices : [];
+
+    identityService.innerHTML =
+        '<option value="">Choose the service required</option>';
+
+    services.forEach(function(service) {
+        const option = document.createElement("option");
+        option.value = service;
+        option.textContent = service;
+        identityService.appendChild(option);
+    });
+
+});
 document.getElementById("date").min =
 new Date().toISOString().split("T")[0];
 
