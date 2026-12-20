@@ -1,151 +1,614 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta name="google-site-verification" content="o2cgqSnqmmbSx-rDJ98-MKmIFwOOL2-PG_fcs4CeOoU" />
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>JIJASAM ENTERPRISE NIG LTD | Booking Portal</title>  
-<style>  
-*{box-sizing:border-box}  
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b43}  
-header{background:#0b1f3a;color:white;padding:25px 18px;text-align:center}  
-.logo{font-size:27px;font-weight:bold;letter-spacing:1px}  
-.gold{color:#d4af37}  
-header p{margin:9px 0 0;color:#eaf2f8}  
-nav{background:#122c4d;padding:13px;text-align:center}  
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}  
-.hero{padding:45px 20px;text-align:center;background:#eaf2f8}  
-.hero h1{color:#0b1f3a;font-size:30px}  
-.hero p{line-height:1.7;max-width:650px;margin:auto}  
-.button{display:inline-block;background:#d4af37;color:#0b1f3a;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:18px}  
-.container{max-width:850px;margin:30px auto;padding:20px}  
-.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #00000012}  
-h2{color:#0b1f3a}  
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}  
-.service{background:#eaf2f8;padding:18px;border-left:4px solid #d4af37;border-radius:7px}  
-.service h3{margin:0 0 8px;color:#0b1f3a}  
-form label{display:block;margin-top:15px;font-weight:bold}  
-input,select,textarea{width:100%;padding:13px;margin-top:7px;border:1px solid #ccd5df;border-radius:6px;font-size:15px}  
-textarea{min-height:90px}  
-button{background:#0b1f3a;color:white;border:0;padding:15px;width:100%;border-radius:6px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}  
-.note{font-size:13px;color:#66788a;line-height:1.6}  
-footer{background:#0b1f3a;color:white;text-align:center;padding:25px 15px;line-height:1.8}  
-footer a{color:#d4af37}  
-</style>  
-</head>  
-<body>  <header>  
-<div class="logo">JIJASAM <span class="gold">ENTERPRISE</span></div>  
-<p>NIG LTD</p>  
-<p>Your Journey, Our Expert Guidance.</p>  
-</header>  <nav>  
-<a href="#home">Home</a>  
-<a href="#services">Services</a>  
-<a href="#booking">Book a Service</a>  
-<a href="#contact">Contact</a>  
-</nav>  <section class="hero" id="home">  
-<h1>Welcome to JIJASAM ENTERPRISE</h1>  
-<p>Your trusted travel and customer service partner. We help individuals and families access travel booking assistance and other selected services with professional guidance.</p>  
-<a class="button" href="#booking">BOOK A SERVICE</a>  
-</section>  <section class="container" id="services">  
-<div class="card">  
-<h2>Our Services</h2>  
-<div class="services">  
-<div class="service">  
-<h3>✈ Flight Booking</h3>  
-<p>Domestic and international flight booking assistance.</p>  
-</div>  
-<div class="service">  
-<h3>🏨 Hotel Reservation</h3>  
-<p>Hotel search and reservation assistance.</p>  
-</div>  
-<div class="service">  
-<h3>🌍 Visa Assistance</h3>  
-<p>Visa information, guidance and application support. Approval is determined by the relevant authorities.</p>  
-</div>  
-<div class="service">  
-<h3>🕋 Hajj & Umrah</h3>  
-<p>Guidance and assistance for Hajj and Umrah travel arrangements.</p>  
-</div>  
-<div class="service">  
-<h3>🌴 Tourism</h3>  
-<p>Tourism information and travel package assistance.</p>  
-</div>  
-<div class="service">  
-<h3>📋 NIN & BVN Assistance</h3>  
-<p>Information and assistance with available NIN and BVN services, subject to official authorization.</p>  
-</div>  
-</div>  
-</div>  
-</section>  <section class="container" id="booking">  
-<div class="card">  
-<h2>Book a Service</h2>  
-<p>Complete the form below to send your service request to JIJASAM ENTERPRISE.</p>  <form id="bookingForm">  
-<label>Full Name</label>  
-<input type="text" id="name" placeholder="Enter your full name" required>  <label>Phone Number</label>
-<input type="tel" id="phone" placeholder="Enter your phone number" required>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="google-site-verification" content="o2cgqSnqmmbSx-rDJ98-MKmIFwOOL2-PG_fcs4CeOoU">
+
+<meta name="description" content="JIJASAM ENTERPRISE NIG LTD provides flight booking, hotel reservations, visa assistance, Hajj and Umrah, tourism and customer support services.">
+
+<title>JIJASAM ENTERPRISE NIG LTD | Travel & Booking</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172b43;
+}
+
+:root {
+    --navy: #081d38;
+    --blue: #123b68;
+    --gold: #d4af37;
+    --light: #eaf2f8;
+    --white: #ffffff;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 58px;
+    height: 58px;
+}
+
+.logo-text {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.tagline {
+    color: #eaf2f8;
+    margin: 9px 0 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+nav {
+    background: #122c4d;
+    padding: 15px 8px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 11px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    background: linear-gradient(135deg, #eaf2f8, #d7e8f5);
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 780px;
+    margin: auto;
+}
+
+.hero-label {
+    display: inline-block;
+    background: white;
+    color: #123b68;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    color: var(--navy);
+    font-size: 38px;
+    line-height: 1.25;
+    margin: 22px 0 15px;
+}
+
+.hero p {
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+    color: #40566c;
+    font-size: 16px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 15px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 22px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #bd9825;
+    transform: translateY(-2px);
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #0000000c;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 26px;
+}
+
+.section-intro {
+    color: #66788a;
+    line-height: 1.7;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.service {
+    background: #f0f5fa;
+    padding: 23px;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.service:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px #00000012;
+}
+
+.service h3 {
+    color: var(--navy);
+    margin-top: 0;
+}
+
+.service p {
+    color: #53677b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+form label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #d4af37;
+    border-color: transparent;
+}
+
+button {
+    background: var(--navy);
+    color: white;
+    border: 0;
+    padding: 16px;
+    width: 100%;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--blue);
+}
+
+.note {
+    font-size: 13px;
+    color: #66788a;
+    line-height: 1.7;
+}
+
+.contact-box {
+    background: #f0f5fa;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 1.9;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 1.9;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+.footer-brand {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .logo-text {
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .hero {
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    nav a {
+        margin: 0 5px;
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+
+<svg class="logo-icon" viewBox="0 0 100 100"
+xmlns="http://www.w3.org/2000/svg">
+
+<circle cx="50" cy="50" r="44"
+fill="none" stroke="#d4af37" stroke-width="4"/>
+
+<ellipse cx="50" cy="50" rx="20" ry="44"
+fill="none" stroke="#ffffff" stroke-width="2"/>
+
+<path d="M8 50 H92"
+stroke="#ffffff" stroke-width="2"/>
+
+<path d="M23 25 Q50 35 77 25"
+stroke="#ffffff" fill="none" stroke-width="2"/>
+
+<path d="M23 75 Q50 65 77 75"
+stroke="#ffffff" fill="none" stroke-width="2"/>
+
+<path d="M28 48 L48 43 L67 25 L72 26
+L61 46 L76 53 L74 57 L56 53
+L47 66 L42 65 L47 51 L29 52 Z"
+fill="#d4af37"/>
+
+</svg>
+
+<div class="logo-text">
+JIJASAM <span class="gold">ENTERPRISE</span>
+</div>
+
+</div>
+
+<p><strong>NIG LTD</strong></p>
+
+<p class="tagline">
+Your Journey, Our Expert Guidance.
+</p>
+
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#booking">Book a Service</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<span class="hero-label">
+YOUR TRUSTED TRAVEL PARTNER
+</span>
+
+<h1>
+Welcome to JIJASAM ENTERPRISE
+</h1>
+
+<p>
+Your trusted travel and customer service partner.
+We help individuals and families access domestic
+and international travel booking assistance,
+hotel reservations, visa guidance and other selected
+services with professional support.
+</p>
+
+<a class="button" href="#booking">
+BOOK A SERVICE
+</a>
+
+</div>
+
+</section>
+
+<section class="container" id="services">
+
+<div class="card">
+
+<h2>Our Services</h2>
+
+<p class="section-intro">
+Explore our travel and customer support services.
+We are committed to helping you make your journey
+easier and more convenient.
+</p>
+
+<div class="services">
+
+<div class="service">
+<h3>✈ Flight Booking</h3>
+<p>
+Domestic and international flight booking assistance.
+</p>
+</div>
+
+<div class="service">
+<h3>🏨 Hotel Reservation</h3>
+<p>
+Hotel search and reservation assistance.
+</p>
+</div>
+
+<div class="service">
+<h3>🌍 Visa Assistance</h3>
+<p>
+Visa information, guidance and application support.
+Approval is determined by the relevant authorities.
+</p>
+</div>
+
+<div class="service">
+<h3>🕋 Hajj & Umrah</h3>
+<p>
+Guidance and assistance for Hajj and Umrah
+travel arrangements.
+</p>
+</div>
+
+<div class="service">
+<h3>🌴 Tourism</h3>
+<p>
+Tourism information and travel package assistance.
+</p>
+</div>
+
+<div class="service">
+<h3>📋 NIN & BVN Assistance</h3>
+<p>
+Information and assistance with available NIN and
+BVN services, subject to official authorization.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="container" id="booking">
+
+<div class="card">
+
+<h2>Book a Service</h2>
+
+<p class="section-intro">
+Complete the form below to send your service
+request to JIJASAM ENTERPRISE.
+</p>
+
+<form id="bookingForm">
+
+<label>Full Name</label>
+<input type="text" id="name"
+placeholder="Enter your full name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone"
+placeholder="Enter your phone number" required>
 
 <label>Email Address (Optional)</label>
-<input type="email" id="email" placeholder="Enter your email address">
+<input type="email" id="email"
+placeholder="Enter your email address">
 
 <label>Select a Service</label>
-<select id="service" required>
 
-<option value="">Choose a service</option>  
-<option>Domestic Flight Booking</option>  
-<option>International Flight Booking</option>  
-<option>Hotel Reservation</option>  
-<option>Visa Assistance</option>  
-<option>Hajj & Umrah</option>  
-<option>Tourism Package</option>  
-<option>NIN Assistance</option>  
-<option>BVN Assistance</option>  
-<option>Other Enquiry</option>  
-</select>  <label>Travel Date (If Applicable)</label>
+<select id="service" required>
+<option value="">Choose a service</option>
+<option>Domestic Flight Booking</option>
+<option>International Flight Booking</option>
+<option>Hotel Reservation</option>
+<option>Visa Assistance</option>
+<option>Hajj & Umrah</option>
+<option>Tourism Package</option>
+<option>NIN Assistance</option>
+<option>BVN Assistance</option>
+<option>Other Enquiry</option>
+</select>
+
+<label>Travel Date (If Applicable)</label>
 <input type="date" id="date">
 
 <label>Destination / Location (If Applicable)</label>
-<input type="text" id="destination" placeholder="Enter destination or location">
+<input type="text" id="destination"
+placeholder="Enter destination or location">
 
 <label>Additional Details</label>
+<textarea id="details"
+placeholder="Tell us what assistance you need"></textarea>
 
-<textarea id="details" placeholder="Tell us what assistance you need"></textarea>  <p class="note">Prices are currently available on request. Flight and hotel costs may change depending on availability and travel dates. We will confirm the quotation before proceeding.</p>  <p class="note">For your security, do not enter your full NIN, BVN, OTP, bank PIN or password in this form.</p>  <button type="submit">SEND BOOKING REQUEST ON WHATSAPP</button>
+<p class="note">
+Prices are currently available on request.
+Flight and hotel costs may change depending on
+availability and travel dates. We will confirm
+the quotation before proceeding.
+</p>
 
-</form>  
-<p class="note">After WhatsApp opens, please press SEND to deliver your request to our company.</p>  
-</div>  
-</section>  <section class="container" id="contact">  
-<div class="card">  
-<h2>Contact Us</h2>  
-<p><strong>Phone:</strong> 08029088874</p>  
-<p><strong>WhatsApp:</strong> +234 811 315 1097</p>  
-<p><strong>Email:</strong> jijasamenterprisenigltd@gmail.com</p>  
-<a class="button" href="https://wa.me/2348113151097">CHAT WITH US ON WHATSAPP</a>  
-</div>  
-</section>  <footer>  
-<strong>JIJASAM ENTERPRISE NIG LTD</strong><br>  
-Your Journey, Our Expert Guidance.<br>  
-Phone: 08029088874<br>  
-Email: jijasamenterprisenigltd@gmail.com<br>  
-<p>© 2026 JIJASAM ENTERPRISE NIG LTD. All Rights Reserved.</p>  
-</footer>  <script>  
-document.getElementById("bookingForm").addEventListener("submit",function(e){  
-e.preventDefault();  
-  
-const reference = "JJS" + Date.now().toString().slice(-8);  
-  
-const message =  
-"NEW BOOKING REQUEST - JIJASAM ENTERPRISE%0A%0A" +  
-"Reference: " + reference + "%0A" +  
-"Name: " + encodeURIComponent(document.getElementById("name").value) + "%0A" +  
-"Phone: " + encodeURIComponent(document.getElementById("phone").value) + "%0A" +  
-"Email: " + encodeURIComponent(document.getElementById("email").value) + "%0A" +  
-"Service: " + encodeURIComponent(document.getElementById("service").value) + "%0A" +  
-"Date: " + encodeURIComponent(document.getElementById("date").value) + "%0A" +  
-"Destination: " + encodeURIComponent(document.getElementById("destination").value) + "%0A" +  
-"Details: " + encodeURIComponent(document.getElementById("details").value);  
-  
-alert("Your booking reference is: " + reference + ". WhatsApp will open next. Please press SEND to deliver your request.");  
-  
-window.open("https://wa.me/2348113151097?text=" + message,"_blank");  
-});  
-</script>  </body>  
+<p class="note">
+For your security, do not enter your full NIN,
+BVN, OTP, bank PIN or password in this form.
+</p>
+
+<button type="submit">
+SEND BOOKING REQUEST ON WHATSAPP
+</button>
+
+</form>
+
+<p class="note">
+After WhatsApp opens, please press SEND to deliver
+your request to our company.
+</p>
+
+</div>
+</section>
+
+<section class="container" id="contact">
+
+<div class="card">
+
+<h2>Contact Us</h2>
+
+<div class="contact-box">
+
+<strong>Phone:</strong> 08029088874<br>
+
+<strong>WhatsApp:</strong> +234 811 315 1097<br>
+
+<strong>Email:</strong>
+jijasamenterprisenigltd@gmail.com
+
+</div>
+
+<a class="button"
+href="https://wa.me/2348113151097">
+CHAT WITH US ON WHATSAPP
+</a>
+
+</div>
+</section>
+
+<footer>
+
+<div class="footer-brand">
+JIJASAM ENTERPRISE NIG LTD
+</div>
+
+Your Journey, Our Expert Guidance.<br>
+
+Phone: 08029088874<br>
+
+Email: jijasamenterprisenigltd@gmail.com
+
+<p>
+<a href="#home">Back to Top</a>
+</p>
+
+<p>
+© 2026 JIJASAM ENTERPRISE NIG LTD.
+All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+const reference =
+"JJS" + Date.now().toString().slice(-8);
+
+const fields = [
+"NEW BOOKING REQUEST - JIJASAM ENTERPRISE",
+"",
+"Reference: " + reference,
+"Name: " + document.getElementById("name").value,
+"Phone: " + document.getElementById("phone").value,
+"Email: " + document.getElementById("email").value,
+"Service: " + document.getElementById("service").value,
+"Date: " + document.getElementById("date").value,
+"Destination: " + document.getElementById("destination").value,
+"Details: " + document.getElementById("details").value
+];
+
+const message = encodeURIComponent(fields.join("\n"));
+
+alert(
+"Your booking reference is: " +
+reference +
+". WhatsApp will open next. Please press SEND to deliver your request."
+);
+
+window.open(
+"https://wa.me/2348113151097?text=" + message,
+"_blank"
+);
+
+});
+
+document.getElementById("date").min =
+new Date().toISOString().split("T")[0];
+
+</script>
+
+</body>
 </html>
