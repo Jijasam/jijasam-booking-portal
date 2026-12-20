@@ -378,6 +378,67 @@ BOOK A SERVICE
 </div>
 
 </section>
+    <style>
+.travel-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    padding: 25px 15px;
+}
+.travel-gallery .gallery-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+.travel-gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+.gallery-card h3 {
+    color: #102d59;
+    padding: 15px;
+    margin: 0;
+    text-align: center;
+}
+.gallery-heading {
+    text-align: center;
+    color: #102d59;
+    padding: 20px 10px 5px;
+}
+</style>
+
+<h2 class="gallery-heading">Explore the World with JIJASAM</h2>
+
+<div class="travel-gallery">
+
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85"
+             alt="Airplane">
+        <h3>✈ Flight Booking</h3>
+    </div>
+
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85"
+             alt="Luxury Hotel">
+        <h3>🏨 Hotel Reservation</h3>
+    </div>
+
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85"
+             alt="Beautiful Holiday Destination">
+        <h3>🌴 Tourism & Holidays</h3>
+    </div>
+
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85"
+             alt="Makkah Holy Mosque">
+        <h3>🕋 Hajj & Umrah</h3>
+    </div>
+
+</div>
 
 <section class="container" id="services">
 
