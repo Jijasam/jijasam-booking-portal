@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIJASAM Admin Dashboard</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 20px;
+    color: #1e293b;
+}
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+header {
+    background: #071d49;
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0001;
+}
+input, button, select {
+    padding: 12px;
+    margin: 5px 0;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+}
+input {
+    width: 95%;
+}
+button {
+    background: #071d49;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+button:disabled {
+    opacity: .5;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+th {
+    background: #071d49;
+    color: white;
+}
+.status {
+    font-weight: bold;
+}
+#message {
+    margin-top: 12px;
+    font-weight: bold;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+@media(max-width:600px) {
+    body { padding: 8px; }
+    .card { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>JIJASAM ENTERPRISE</h1>
+    <h2>ADMIN DASHBOARD</h2>
+    <p>Your Journey, Our Expert Guidance.</p>
+</header>
+
+<div class="card">
+    <h3>Administrator Login</h3>
+    <input type="password" id="token"
+    placeholder="Enter Admin Token">
+    <button onclick="login()">LOGIN</button>
+    <button onclick="logout()">LOGOUT</button>
+    <p id="message"></p>
+</div>
+
+<div class="card">
+    <h3>Booking Management</h3>
+    <button onclick="loadBookings()">REFRESH BOOKINGS</button>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Destination</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+        <tbody id="bookings">
+            <tr><td colspan="8">Login to view bookings.</td></tr>
+        </tbody>
+    </table>
+    </div>
+</div>
+
+</div>
+
+<script>
+let adminToken = "";
+
+function showMessage(message) {
+    document.getElementById("message").textContent = message;
+}
+
+function login() {
+    const token = document.getElementById("token").value.trim();
+
+    if (!token) {
+        showMessage("Please enter your admin token.");
+        return;
+    }
+
+    adminToken = token;
+    loadBookings();
+}
+
+function logout() {
+    adminToken = "";
+    document.getElementById("token").value = "";
+    document.getElementById("bookings").innerHTML =
+        '<tr><td colspan="8">Logged out.</td></tr>';
+    showMessage("You have logged out.");
+}
+
+async function loadBookings() {
+    if (!adminToken) {
+        showMessage("Please login first.");
+        return;
+    }
+
+    showMessage("Loading bookings...");
+
+    try {
+        const response = await fetch("/api/admin/bookings", {
+            headers: {
+                "X-Admin-Token": adminToken
+            }
+        });
+
+        if (response.status === 401) {
+            showMessage("Invalid admin token.");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load bookings.");
+        }
+
+        const data = await response.json();
+        const tbody = document.getElementById("bookings");
+
+        tbody.innerHTML = "";
+
+        if (data.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="8">No bookings found.</td></tr>';
+        }
+
+        data.forEach(booking => {
+            const row = document.createElement("tr");
+
+            const values = [
+                booking.booking_reference,
+                booking.customer_name,
+                booking.phone,
+                booking.service,
+                booking.destination,
+                booking.travel_date,
+                booking.status
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "-";
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            const select = document.createElement("select");
+
+            ["Pending", "Processing", "Confirmed", "Cancelled"]
+            .forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+                if (booking.status === status) {
+                    option.selected = true;
+                }
+                select.appendChild(option);
+            });
+
+            const button = document.createElement("button");
+            button.textContent = "UPDATE";
+
+            button.onclick = () =>
+                updateStatus(booking.booking_reference, select.value);
+
+            actionCell.appendChild(select);
+            actionCell.appendChild(button);
+            row.appendChild(actionCell);
+
+            tbody.appendChild(row);
+        });
+
+        showMessage("Bookings loaded successfully.");
+
+    } catch (error) {
+        showMessage(error.message);
+    }
+}
+
+async function updateStatus(reference, status) {
+    try {
+        const response = await fetch("/api/admin/status", {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Token": adminToken
+            },
+            body: JSON.stringify({
+                reference: reference,
+                status: status
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Update failed.");
+        }
+
+        showMessage("Booking status updated successfully.");
+        loadBookings();
+
+    } catch (error) {
+        showMessage(error.message);
+    }
+}
+</script>
+
+</body>
+</html>
