@@ -723,6 +723,40 @@ window.open(
 "_blank"
 );
 
+});document.getElementById("identityForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const reference =
+    "JJS" + Date.now().toString().slice(-8);
+
+    const fields = [
+        "NEW NIN/BVN REQUEST - JIJASAM ENTERPRISE",
+        "",
+        "Reference: " + reference,
+        "Name: " + document.getElementById("identityName").value,
+        "Phone: " + document.getElementById("identityPhone").value,
+        "Email: " + document.getElementById("identityEmail").value,
+        "Category: " + document.getElementById("identityCategory").value,
+        "Service: " + document.getElementById("identityService").value,
+        "Location: " + document.getElementById("identityLocation").value,
+        "Details: " + document.getElementById("identityDetails").value
+    ];
+
+    const message = encodeURIComponent(fields.join("\n"));
+
+    alert(
+        "Your request reference is: " +
+        reference +
+        ". WhatsApp will open next. Please press SEND."
+    );
+
+    window.open(
+        "https://wa.me/2348113151097?text=" + message,
+        "_blank"
+    );
+
 });
 const identityCategory = document.getElementById("identityCategory");
 const identityService = document.getElementById("identityService");
