@@ -10,4 +10,5 @@ binding = "ASSETS"
 binding = "DB"
 database_name = "jijasam-bookings"
 database_id = "SAKA_DATABASE_ID_ANAN"
-
+database_id = "SAKA_DATABASE_ID_ANAN"
+database_id = "9b5740d4-061d-4b1f-89b1-2a5a45393789"
