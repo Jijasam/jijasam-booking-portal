@@ -1,1 +1,96 @@
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
+    const json = (data, status = 200) =>
+      new Response(JSON.stringify(data), {
+        status,
+        headers: { "Content-Type": "application/json" }
+      });
+
+    // Public booking submission
+    if (url.pathname === "/api/bookings" && request.method === "POST") {
+      try {
+        const data = await request.json();
+
+        const name = String(data.name || "").trim();
+        const phone = String(data.phone || "").trim();
+        const service = String(data.service || "").trim();
+
+        if (!name || !phone || !service) {
+          return json({ error: "Name, phone and service are required." }, 400);
+        }
+
+        const reference = "JJS" + crypto.randomUUID()
+          .replace(/-/g, "").slice(0, 8).toUpperCase();
+
+        await env.DB.prepare(`
+          INSERT INTO bookings (
+            booking_reference, customer_name, phone, email,
+            service, travel_date, destination, details
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `).bind(
+          reference,
+          name,
+          phone,
+          String(data.email || ""),
+          service,
+          String(data.travel_date || ""),
+          String(data.destination || ""),
+          String(data.details || "")
+        ).run();
+
+        return json({
+          success: true,
+          booking_reference: reference,
+          message: "Booking received successfully."
+        }, 201);
+
+      } catch (error) {
+        return json({ error: "Unable to save booking." }, 500);
+      }
+    }
+
+    // Protected admin routes
+    if (url.pathname.startsWith("/api/admin/")) {
+      const token = request.headers.get("X-Admin-Token");
+
+      if (!env.ADMIN_TOKEN || token !== env.ADMIN_TOKEN) {
+        return json({ error: "Unauthorized" }, 401);
+      }
+
+      if (url.pathname === "/api/admin/bookings" &&
+          request.method === "GET") {
+        const result = await env.DB.prepare(
+          "SELECT * FROM bookings ORDER BY created_at DESC"
+        ).all();
+
+        return json(result.results);
+      }
+
+      if (url.pathname === "/api/admin/status" &&
+          request.method === "PATCH") {
+        const data = await request.json();
+        const allowed = [
+          "Pending", "Processing", "Confirmed", "Cancelled"
+        ];
+
+        if (!allowed.includes(data.status) || !data.reference) {
+          return json({ error: "Invalid reference or status." }, 400);
+        }
+
+        const result = await env.DB.prepare(
+          "UPDATE bookings SET status = ? WHERE booking_reference = ?"
+        ).bind(data.status, data.reference).run();
+
+        return json({
+          success: true,
+          updated: result.meta.changes
+        });
+      }
+    }
+
+    // Serve the existing website
+    return env.ASSETS.fetch(request);
+  }
+};
