@@ -117,7 +117,40 @@ if (url.pathname === "/api/service-requests" &&
         ).all();
 
         return json(result.results);
-      }
+      }// Admin: View all service requests
+if (url.pathname === "/api/admin/service-requests" &&
+    request.method === "GET") {
+
+  const result = await env.DB.prepare(
+    "SELECT * FROM service_requests ORDER BY created_at DESC"
+  ).all();
+
+  return json(result.results);
+}
+
+// Admin: Update service request status
+if (url.pathname === "/api/admin/service-request-status" &&
+    request.method === "PATCH") {
+
+  const data = await request.json();
+
+  const allowed = [
+    "Pending", "Processing", "Confirmed", "Cancelled", "Completed"
+  ];
+
+  if (!allowed.includes(data.status) || !data.reference) {
+    return json({ error: "Invalid reference or status." }, 400);
+  }
+
+  const result = await env.DB.prepare(
+    "UPDATE service_requests SET status = ? WHERE request_reference = ?"
+  ).bind(data.status, data.reference).run();
+
+  return json({
+    success: true,
+    updated: result.meta.changes
+  });
+}
 
       if (url.pathname === "/api/admin/status" &&
           request.method === "PATCH") {
