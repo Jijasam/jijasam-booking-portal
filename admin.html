@@ -291,6 +291,103 @@ async function updateStatus(reference, status) {
     } catch (error) {
         showMessage(error.message);
     }
+}async function loadServiceRequests() {
+    if (!adminToken) {
+        showMessage("Please login first.");
+        return;
+    }
+
+    showMessage("Loading service requests...");
+
+    try {
+        const response = await fetch("/api/admin/service-requests", {
+            headers: {
+                "X-Admin-Token": adminToken
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load service requests.");
+        }
+
+        const data = await response.json();
+        const tbody = document.getElementById("serviceRequests");
+        tbody.innerHTML = "";
+
+        if (data.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="7">No service requests found.</td></tr>';
+        }
+
+        data.forEach(item => {
+            const row = document.createElement("tr");
+
+            [
+                item.request_reference,
+                item.customer_name,
+                item.phone,
+                item.service_category,
+                item.service_type,
+                item.status
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "-";
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            const select = document.createElement("select");
+
+            ["Pending", "Processing", "Confirmed", "Cancelled", "Completed"]
+            .forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+                if (item.status === status) option.selected = true;
+                select.appendChild(option);
+            });
+
+            const button = document.createElement("button");
+            button.textContent = "UPDATE";
+            button.onclick = () =>
+                updateServiceRequestStatus(item.request_reference, select.value);
+
+            actionCell.appendChild(select);
+            actionCell.appendChild(button);
+            row.appendChild(actionCell);
+            tbody.appendChild(row);
+        });
+
+        showMessage("Service requests loaded successfully.");
+
+    } catch (error) {
+        showMessage(error.message);
+    }
+}
+
+async function updateServiceRequestStatus(reference, status) {
+    try {
+        const response = await fetch("/api/admin/service-request-status", {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Token": adminToken
+            },
+            body: JSON.stringify({ reference, status })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Update failed.");
+        }
+
+        showMessage("Service request status updated.");
+        loadServiceRequests();
+
+    } catch (error) {
+        showMessage(error.message);
+    }
 }
 </script>
 
