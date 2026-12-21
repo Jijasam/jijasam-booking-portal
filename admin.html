@@ -344,12 +344,7 @@ async function updateStatus(reference, status) {
         const data = await response.json();
         const tbody = document.getElementById("serviceRequests");
         tbody.innerHTML = "";
-document.getElementById("serviceRequests").innerHTML =
-    '<tr><td colspan="7">Logged out.</td></tr>';
-        if (data.length === 0) {
-            tbody.innerHTML =
-                '<tr><td colspan="7">No service requests found.</td></tr>';
-        }
+    }
 
         data.forEach(item => {
             const row = document.createElement("tr");
