@@ -168,6 +168,163 @@ function login() {
 
     adminToken = token;
     loadBookings();
+    loadServiceRequests();
+}
+
+function logout() {
+    adminToken = "";
+    document.getElementById("token").value = "";
+
+    document.getElementById("bookings").innerHTML =
+        '<tr><td colspan="8">Logged out.</td></tr>';
+
+    document.getElementById("serviceRequests").innerHTML =
+        '<tr><td colspan="7">Logged out.</td></tr>';
+
+    showMessage("You have logged out.");
+}
+
+async function loadBookings() {
+    if (!adminToken) {
+        showMessage("Please login first.");
+        return;
+    }
+
+    showMessage("Loading bookings...");
+
+    try {
+        const response = await fetch("/api/admin/bookings", {
+            headers: { "X-Admin-Token": adminToken }
+        });
+
+        if (response.status === 401) {
+            showMessage("Invalid admin token.");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load bookings.");
+        }
+
+        const data = await response.json();
+        const tbody = document.getElementById("bookings");
+        tbody.innerHTML = "";
+
+        if (data.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="8">No bookings found.</td></tr>';
+        }
+
+        data.forEach(booking => {
+            const row = document.createElement("tr");
+
+            [
+                booking.booking_reference,
+                booking.customer_name,
+                booking.phone,
+                booking.service,
+                booking.destination,
+                booking.travel_date,
+                booking.status
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "-";
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            const select = document.createElement("select");
+
+            ["Pending", "Processing", "Confirmed", "Cancelled"]
+            .forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+
+                if (booking.status === status) {
+                    option.selected = true;
+                }
+
+                select.appendChild(option);
+            });
+
+            const button = document.createElement("button");
+            button.textContent = "UPDATE";
+            button.onclick = () =>
+                updateStatus(booking.booking_reference, select.value);
+
+            const whatsappButton = document.createElement("button");
+            whatsappButton.textContent = "SEND WHATSAPP";
+            whatsappButton.style.background = "#25D366";
+            whatsappButton.style.marginTop = "8px";
+
+            whatsappButton.onclick = () => {
+                const phone = String(booking.phone).replace(/\D/g, "");
+                const whatsappPhone = phone.startsWith("0")
+                    ? "234" + phone.slice(1)
+                    : phone;
+
+                const message = [
+                    "JIJASAM ENTERPRISE",
+                    "Your Journey, Our Expert Guidance.",
+                    "",
+                    "Dear " + booking.customer_name + ",",
+                    "Your booking request has been received.",
+                    "Booking Reference: " + booking.booking_reference,
+                    "Service: " + booking.service,
+                    "Destination: " + booking.destination,
+                    "Travel Date: " + booking.travel_date,
+                    "Current Status: " + select.value,
+                    "",
+                    "Thank you for choosing JIJASAM ENTERPRISE."
+                ].join("\n");
+
+                window.open(
+                    "https://wa.me/" + whatsappPhone +
+                    "?text=" + encodeURIComponent(message),
+                    "_blank"
+                );
+            };
+
+            actionCell.appendChild(select);
+            actionCell.appendChild(button);
+            actionCell.appendChild(whatsappButton);
+            row.appendChild(actionCell);
+            tbody.appendChild(row);
+        });
+
+        showMessage("Bookings loaded successfully.");
+
+    } catch (error) {
+        showMessage(error.message);
+    }
+}
+
+async function updateStatus(reference, status) {
+    try {
+        const response = await fetch("/api/admin/status", {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Admin-Token": adminToken
+            },
+            body: JSON.stringify({ reference, status })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Update failed.");
+        }
+
+        showMessage("Booking status updated successfully.");
+        loadBookings();
+
+    } catch (error) {
+        showMessage(error.message);
+    }
+}
+
 async function loadServiceRequests() {
     if (!adminToken) {
         showMessage("Please login first.");
@@ -178,9 +335,7 @@ async function loadServiceRequests() {
 
     try {
         const response = await fetch("/api/admin/service-requests", {
-            headers: {
-                "X-Admin-Token": adminToken
-            }
+            headers: { "X-Admin-Token": adminToken }
         });
 
         if (!response.ok) {
@@ -265,55 +420,9 @@ async function loadServiceRequests() {
                 );
             };
 
+            actionCell.appendChild(select);
+            actionCell.appendChild(button);
             actionCell.appendChild(whatsappButton);
-            actionCell.appendChild(select);
-            actionCell.appendChild(button);
-            row.appendChild(actionCell);
-            tbody.appendChild(row);
-        });
-
-        showMessage("Service requests loaded successfully.");
-
-    } catch (error) {
-        showMessage(error.message);
-    }
-                updateServiceRequestStatus(item.request_reference, select.value);
-const whatsappButton = document.createElement("button");
-whatsappButton.textContent = "SEND WHATSAPP";
-
-whatsappButton.style.background = "#25D366";
-whatsappButton.style.marginTop = "8px";
-
-whatsappButton.onclick = () => {
-    const phone = String(item.phone).replace(/\D/g, "");
-    const whatsappPhone = phone.startsWith("0")
-        ? "234" + phone.slice(1)
-        : phone;
-
-    const message = [
-        "JIJASAM ENTERPRISE",
-        "Your Journey, Our Expert Guidance.",
-        "",
-        "Dear " + item.customer_name + ",",
-        "We have received your service request.",
-        "Reference: " + item.request_reference,
-        "Category: " + item.service_category,
-        "Service: " + item.service_type,
-        "Current Status: " + select.value,
-        "",
-        "Thank you for choosing JIJASAM ENTERPRISE."
-    ].join("\n");
-
-    window.open(
-        "https://wa.me/" + whatsappPhone +
-        "?text=" + encodeURIComponent(message),
-        "_blank"
-    );
-};
-
-actionCell.appendChild(whatsappButton);
-            actionCell.appendChild(select);
-            actionCell.appendChild(button);
             row.appendChild(actionCell);
             tbody.appendChild(row);
         });
@@ -348,8 +457,5 @@ async function updateServiceRequestStatus(reference, status) {
     } catch (error) {
         showMessage(error.message);
     }
-}
-</script>
-
 </body>
 </html>
