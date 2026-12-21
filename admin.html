@@ -352,7 +352,40 @@ async function updateStatus(reference, status) {
             button.textContent = "UPDATE";
             button.onclick = () =>
                 updateServiceRequestStatus(item.request_reference, select.value);
+const whatsappButton = document.createElement("button");
+whatsappButton.textContent = "SEND WHATSAPP";
 
+whatsappButton.style.background = "#25D366";
+whatsappButton.style.marginTop = "8px";
+
+whatsappButton.onclick = () => {
+    const phone = String(item.phone).replace(/\D/g, "");
+    const whatsappPhone = phone.startsWith("0")
+        ? "234" + phone.slice(1)
+        : phone;
+
+    const message = [
+        "JIJASAM ENTERPRISE",
+        "Your Journey, Our Expert Guidance.",
+        "",
+        "Dear " + item.customer_name + ",",
+        "We have received your service request.",
+        "Reference: " + item.request_reference,
+        "Category: " + item.service_category,
+        "Service: " + item.service_type,
+        "Current Status: " + select.value,
+        "",
+        "Thank you for choosing JIJASAM ENTERPRISE."
+    ].join("\n");
+
+    window.open(
+        "https://wa.me/" + whatsappPhone +
+        "?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+};
+
+actionCell.appendChild(whatsappButton);
             actionCell.appendChild(select);
             actionCell.appendChild(button);
             row.appendChild(actionCell);
