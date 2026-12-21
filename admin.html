@@ -171,12 +171,18 @@ function login() {
 loadServiceRequests();
 }
 function logout() {
+  function logout() {
     adminToken = "";
     document.getElementById("token").value = "";
+
     document.getElementById("bookings").innerHTML =
         '<tr><td colspan="8">Logged out.</td></tr>';
+
+    document.getElementById("serviceRequests").innerHTML =
+        '<tr><td colspan="7">Logged out.</td></tr>';
+
     showMessage("You have logged out.");
-}
+}  }
 
 async function loadBookings() {
     if (!adminToken) {
