@@ -760,39 +760,91 @@ document.getElementById("bookingForm")
 
 });
 
-document.getElementById("identityForm")
-.addEventListener("submit", function(e) {
+ document.getElementById("identityForm")
+.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
-    const reference =
-    "JJS" + Date.now().toString().slice(-8);
+    const form = this;
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
 
-    const fields = [
-        "NEW NIN/BVN REQUEST - JIJASAM ENTERPRISE",
-        "",
-        "Reference: " + reference,
-        "Name: " + document.getElementById("identityName").value,
-        "Phone: " + document.getElementById("identityPhone").value,
-        "Email: " + document.getElementById("identityEmail").value,
-        "Category: " + document.getElementById("identityCategory").value,
-        "Service: " + document.getElementById("identityService").value,
-        "Location: " + document.getElementById("identityLocation").value,
-        "Details: " + document.getElementById("identityDetails").value
-    ];
+    button.disabled = true;
+    button.textContent = "Submitting...";
 
-    const message = encodeURIComponent(fields.join("\n"));
+    const serviceRequest = {
+        name: document.getElementById("identityName").value.trim(),
+        phone: document.getElementById("identityPhone").value.trim(),
+        email: document.getElementById("identityEmail").value.trim(),
+        category: document.getElementById("identityCategory").value,
+        service: document.getElementById("identityService").value,
+        details:
+            "Location: " +
+            document.getElementById("identityLocation").value.trim() +
+            "\nAdditional information: " +
+            document.getElementById("identityDetails").value.trim()
+    };
 
-    alert(
-        "Your request reference is: " +
-        reference +
-        ". WhatsApp will open next. Please press SEND."
-    );
+    try {
 
-    window.open(
-        "https://wa.me/2348113151097?text=" + message,
-        "_blank"
-    );
+        const response = await fetch("/api/service-requests", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(serviceRequest)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Request submission failed."
+            );
+        }
+
+        const reference = result.request_reference;
+
+        const fields = [
+            "NEW NIN/BVN REQUEST - JIJASAM ENTERPRISE",
+            "",
+            "Reference: " + reference,
+            "Name: " + serviceRequest.name,
+            "Phone: " + serviceRequest.phone,
+            "Email: " + serviceRequest.email,
+            "Category: " + serviceRequest.category,
+            "Service: " + serviceRequest.service,
+            "Location: " +
+                document.getElementById("identityLocation").value.trim(),
+            "Details: " +
+                document.getElementById("identityDetails").value.trim()
+        ];
+
+        const message = encodeURIComponent(fields.join("\n"));
+
+        alert(
+            "Your request reference is: " +
+            reference +
+            ". WhatsApp will open next. Please press SEND."
+        );
+
+        window.open(
+            "https://wa.me/2348113151097?text=" + message,
+            "_blank"
+        );
+
+    } catch (error) {
+
+        alert("Error: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = originalText;
+
+    }
+
+}); );
 
 });
 const identityCategory = document.getElementById("identityCategory");
