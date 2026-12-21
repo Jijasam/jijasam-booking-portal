@@ -168,8 +168,8 @@ function login() {
 
     adminToken = token;
     loadBookings();
+loadServiceRequests();
 }
-
 function logout() {
     adminToken = "";
     document.getElementById("token").value = "";
