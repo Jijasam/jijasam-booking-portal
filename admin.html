@@ -291,7 +291,8 @@ async function updateStatus(reference, status) {
     } catch (error) {
         showMessage(error.message);
     }
-}async function loadServiceRequests() {
+}
+    async function loadServiceRequests() {
     if (!adminToken) {
         showMessage("Please login first.");
         return;
