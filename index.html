@@ -245,7 +245,35 @@ button:hover {
     color: #66788a;
     line-height: 1.7;
 }
+.price-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
 
+.price-list p {
+    background: #f0f5fa;
+    border-left: 4px solid var(--gold);
+    padding: 15px;
+    margin: 0;
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.6;
+}
+
+.price-list strong {
+    color: var(--blue);
+    white-space: nowrap;
+}
+
+#prices h3 {
+    color: var(--navy);
+    margin-top: 30px;
+}
 .contact-box {
     background: #f0f5fa;
     padding: 20px;
