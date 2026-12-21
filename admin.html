@@ -282,13 +282,9 @@ whatsappButton.onclick = () => {
         "_blank"
     );
 };
-
+actionCell.appendChild(select);
+actionCell.appendChild(button);
 actionCell.appendChild(whatsappButton);
-            actionCell.appendChild(select);
-            actionCell.appendChild(button);
-            row.appendChild(actionCell);
-
-            tbody.appendChild(row);
         });
 
         showMessage("Bookings loaded successfully.");
