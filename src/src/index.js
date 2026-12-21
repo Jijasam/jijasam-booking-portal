@@ -49,7 +49,58 @@ export default {
       } catch (error) {
         return json({ error: "Unable to save booking." }, 500);
       }
+    }// Public service request submission
+if (url.pathname === "/api/service-requests" &&
+    request.method === "POST") {
+  try {
+    const data = await request.json();
+
+    const name = String(data.name || "").trim();
+    const phone = String(data.phone || "").trim();
+    const category = String(data.category || "").trim();
+    const service = String(data.service || "").trim();
+
+    if (!name || !phone || !category || !service) {
+      return json({
+        error: "Name, phone, category and service are required."
+      }, 400);
     }
+
+    const reference = "JJS-SRV-" +
+      crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+
+    await env.DB.prepare(`
+      INSERT INTO service_requests (
+        request_reference,
+        customer_name,
+        phone,
+        email,
+        service_category,
+        service_type,
+        details
+      ) VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).bind(
+      reference,
+      name,
+      phone,
+      String(data.email || ""),
+      category,
+      service,
+      String(data.details || "")
+    ).run();
+
+    return json({
+      success: true,
+      request_reference: reference,
+      message: "Service request received successfully."
+    }, 201);
+
+  } catch (error) {
+    return json({
+      error: "Unable to save service request."
+    }, 500);
+  }
+}
 
     // Protected admin routes
     if (url.pathname.startsWith("/api/admin/")) {
