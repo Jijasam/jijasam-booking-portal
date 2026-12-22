@@ -307,20 +307,7 @@ if (url.pathname === "/api/admin/service-request-status" &&
   });
 }
 
-      if (url.pathname === "/api/admin/status" &&
-          request.method === "PATCH") {
-        const data = await request.json();
-        const allowed = [
-          "Pending", "Processing", "Confirmed", "Cancelled"
-        ];
-
-        if (!allowed.includes(data.status) || !data.reference) {
-          return json({ error: "Invalid reference or status." }, 400);
-        }
-        
-      }
-
-        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
           const customerMessage = `
             <h2>Booking Request Received</h2>
             <p>Dear ${escapeHtml(name)},</p>
