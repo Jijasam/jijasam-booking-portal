@@ -101,7 +101,69 @@ if (url.pathname === "/api/service-requests" &&
     }, 500);
   }
 }
+// Public customer tracking
+if (url.pathname === "/api/track" && request.method === "GET") {
+  try {
+    const reference = String(
+      url.searchParams.get("reference") || ""
+    ).trim().toUpperCase();
 
+    if (!reference) {
+      return json({ error: "Please enter your reference number." }, 400);
+    }
+
+    // Check travel bookings
+    const booking = await env.DB.prepare(`
+      SELECT booking_reference, service, travel_date,
+             destination, status, created_at
+      FROM bookings
+      WHERE booking_reference = ?
+    `).bind(reference).first();
+
+    if (booking) {
+      return json({
+        success: true,
+        type: "Booking",
+        reference: booking.booking_reference,
+        service: booking.service,
+        travel_date: booking.travel_date,
+        destination: booking.destination,
+        status: booking.status,
+        created_at: booking.created_at
+      });
+    }
+
+    // Check other service requests
+    const serviceRequest = await env.DB.prepare(`
+      SELECT request_reference, service_category,
+             service_type, status, created_at
+      FROM service_requests
+      WHERE request_reference = ?
+    `).bind(reference).first();
+
+    if (serviceRequest) {
+      return json({
+        success: true,
+        type: "Service Request",
+        reference: serviceRequest.request_reference,
+        category: serviceRequest.service_category,
+        service: serviceRequest.service_type,
+        status: serviceRequest.status,
+        created_at: serviceRequest.created_at
+      });
+    }
+
+    return json({
+      success: false,
+      error: "Reference number not found."
+    }, 404);
+
+  } catch (error) {
+    return json({
+      error: "Unable to check request status."
+    }, 500);
+  }
+}
     // Protected admin routes
     if (url.pathname.startsWith("/api/admin/")) {
       const token = request.headers.get("X-Admin-Token");
