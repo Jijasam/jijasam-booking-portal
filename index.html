@@ -696,7 +696,37 @@ your request to our company.
 
 </div>
 </section>
+<section class="container" id="track">
+    <div class="card">
 
+        <h2>Track Your Request</h2>
+
+        <p class="section-intro">
+            Enter your booking or service request reference
+            number to check the current status.
+        </p>
+
+        <form id="trackingForm">
+
+            <label>Reference Number</label>
+
+            <input
+                type="text"
+                id="trackingReference"
+                placeholder="Example: JJS6C178D59"
+                required
+            >
+
+            <button type="submit" id="trackingButton">
+                CHECK STATUS
+            </button>
+
+        </form>
+
+        <div id="trackingResult" aria-live="polite"></div>
+
+    </div>
+</section>
 <section class="container" id="contact">
 
 <div class="card">
