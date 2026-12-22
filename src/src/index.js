@@ -318,24 +318,7 @@ if (url.pathname === "/api/admin/service-request-status" &&
           return json({ error: "Invalid reference or status." }, 400);
         }
         
-        const companyEmail = `
-          <h2>New Booking Request</h2>
-          <p><b>Reference:</b> ${escapeHtml(reference)}</p>
-          <p><b>Customer:</b> ${escapeHtml(name)}</p>
-          <p><b>Phone:</b> ${escapeHtml(phone)}</p>
-          <p><b>Email:</b> ${escapeHtml(customerEmail || "Not provided")}</p>
-          <p><b>Service:</b> ${escapeHtml(service)}</p>
-          <p><b>Travel Date:</b> ${escapeHtml(data.travel_date || "Not specified")}</p>
-          <p><b>Destination:</b> ${escapeHtml(data.destination || "Not specified")}</p>
-          <p><b>Status:</b> Pending</p>
-        `;
-
-        await sendBrevoEmail(
-          env,
-          "jijasamenterprisenigltd@gmail.com",
-          `New Booking Request - ${reference}`,
-          companyEmail
-        );
+      }
 
         if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
           const customerMessage = `
