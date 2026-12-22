@@ -316,7 +316,7 @@ if (url.pathname === "/api/admin/service-request-status" &&
 
         if (!allowed.includes(data.status) || !data.reference) {
           return json({ error: "Invalid reference or status." }, 400);
-        
+        }
         const customerEmail = String(data.email || "").trim();
 
         const companyEmail = `
