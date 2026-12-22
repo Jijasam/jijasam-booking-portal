@@ -968,7 +968,89 @@ identityCategory.addEventListener("change", function() {
 });
 document.getElementById("date").min =
 new Date().toISOString().split("T")[0];
+document.getElementById("trackingForm")
+.addEventListener("submit", async function(e) {
 
+    e.preventDefault();
+
+    const referenceInput =
+        document.getElementById("trackingReference");
+
+    const resultBox =
+        document.getElementById("trackingResult");
+
+    const button =
+        document.getElementById("trackingButton");
+
+    const reference = referenceInput.value.trim().toUpperCase();
+
+    if (!reference) {
+        alert("Please enter your reference number.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Checking...";
+
+    resultBox.textContent = "Checking your request...";
+
+    try {
+
+        const response = await fetch(
+            "/api/track?reference=" + encodeURIComponent(reference)
+        );
+
+        const result = await response.json();
+
+        resultBox.replaceChildren();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Reference number not found."
+            );
+        }
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Request Found";
+
+        resultBox.appendChild(heading);
+
+        const fields = [
+            ["Reference", result.reference],
+            ["Request Type", result.type],
+            ["Service", result.service || result.category],
+            ["Status", result.status],
+            ["Destination", result.destination],
+            ["Travel Date", result.travel_date],
+            ["Date Submitted", result.created_at]
+        ];
+
+        fields.forEach(function(field) {
+
+            if (field[1]) {
+
+                const paragraph = document.createElement("p");
+
+                paragraph.textContent =
+                    field[0] + ": " + field[1];
+
+                resultBox.appendChild(paragraph);
+            }
+
+        });
+
+    } catch (error) {
+
+        resultBox.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "CHECK STATUS";
+
+    }
+
+});
 </script>
 
 </body>
