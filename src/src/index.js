@@ -257,7 +257,7 @@ if (url.pathname === "/api/track" && request.method === "GET") {
     }, 500);
   }
 }
-    // Protected admin routes
+  // Protected admin routes
     if (url.pathname.startsWith("/api/admin/")) {
       const token = request.headers.get("X-Admin-Token");
 
@@ -265,6 +265,7 @@ if (url.pathname === "/api/track" && request.method === "GET") {
         return json({ error: "Unauthorized" }, 401);
       }
 
+      // View all bookings
       if (url.pathname === "/api/admin/bookings" &&
           request.method === "GET") {
         const result = await env.DB.prepare(
@@ -272,62 +273,58 @@ if (url.pathname === "/api/track" && request.method === "GET") {
         ).all();
 
         return json(result.results);
-      }// Admin: View all service requests
-if (url.pathname === "/api/admin/service-requests" &&
-    request.method === "GET") {
+      }
 
-  const result = await env.DB.prepare(
-    "SELECT * FROM service_requests ORDER BY created_at DESC"
-  ).all();
+      // View all service requests
+      if (url.pathname === "/api/admin/service-requests" &&
+          request.method === "GET") {
+        const result = await env.DB.prepare(
+          "SELECT * FROM service_requests ORDER BY created_at DESC"
+        ).all();
 
-  return json(result.results);
-}
+        return json(result.results);
+      }
 
-// Admin: Update service request status
-if (url.pathname === "/api/admin/service-request-status" &&
-    request.method === "PATCH") {
+      // Update service request status
+      if (url.pathname === "/api/admin/service-request-status" &&
+          request.method === "PATCH") {
+        const data = await request.json();
 
-  const data = await request.json();
+        const allowed = [
+          "Pending", "Processing", "Confirmed", "Cancelled", "Completed"
+        ];
 
-  const allowed = [
-    "Pending", "Processing", "Confirmed", "Cancelled", "Completed"
-  ];
-
-  if (!allowed.includes(data.status) || !data.reference) {
-    return json({ error: "Invalid reference or status." }, 400);
-  }
-
-  const result = await env.DB.prepare(
-    "UPDATE service_requests SET status = ? WHERE request_reference = ?"
-  ).bind(data.status, data.reference).run();
-
-  return json({
-    success: true,
-    updated: result.meta.changes
-  });
-}
-
-     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
-          const customerMessage = `
-            <h2>Booking Request Received</h2>
-            <p>Dear ${escapeHtml(name)},</p>
-            <p>Thank you for choosing JIJASAM ENTERPRISE NIG LTD.</p>
-            <p>Your booking request has been received successfully.</p>
-            <p><b>Reference:</b> ${escapeHtml(reference)}</p>
-            <p><b>Service:</b> ${escapeHtml(service)}</p>
-            <p><b>Travel Date:</b> ${escapeHtml(data.travel_date || "Not specified")}</p>
-            <p><b>Destination:</b> ${escapeHtml(data.destination || "Not specified")}</p>
-            <p><b>Status:</b> Pending</p>
-            <p>Please keep your reference number to track your request.</p>
-          `;
-
-          await sendBrevoEmail(
-            env,
-            customerEmail,
-            `Booking Received - ${reference}`,
-            customerMessage
-          );
+        if (!allowed.includes(data.status) || !data.reference) {
+          return json({ error: "Invalid reference or status." }, 400);
         }
+
+        const result = await env.DB.prepare(
+          "UPDATE service_requests SET status = ? WHERE request_reference = ?"
+        ).bind(data.status, data.reference).run();
+
+        return json({
+          success: true,
+          updated: result.meta.changes
+        });
+      }
+
+      // Update booking status
+      if (url.pathname === "/api/admin/status" &&
+          request.method === "PATCH") {
+        const data = await request.json();
+
+        const allowed = [
+          "Pending", "Processing", "Confirmed", "Cancelled"
+        ];
+
+        if (!allowed.includes(data.status) || !data.reference) {
+          return json({ error: "Invalid reference or status." }, 400);
+        }
+
+        const result = await env.DB.prepare(
+          "UPDATE bookings SET status = ? WHERE booking_reference = ?"
+        ).bind(data.status, data.reference).run();
+
         return json({
           success: true,
           updated: result.meta.changes
