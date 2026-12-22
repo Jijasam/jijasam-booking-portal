@@ -1,3 +1,55 @@
+// Escape HTML content for safe emails
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// Send email through Brevo
+async function sendBrevoEmail(env, to, subject, htmlContent) {
+  try {
+    if (!env.BREVO_API_KEY || !to) {
+      console.error("Brevo API key or recipient is missing.");
+      return false;
+    }
+
+    const response = await fetch(
+      "https://api.brevo.com/v3/smtp/email",
+      {
+        method: "POST",
+        headers: {
+          "accept": "application/json",
+          "api-key": env.BREVO_API_KEY,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          sender: {
+            name: "JIJASAM ENTERPRISE NIG LTD",
+            email: "jijasamenterprisenigltd@gmail.com"
+          },
+          to: [{ email: to }],
+          subject: subject,
+          htmlContent: htmlContent
+        })
+      }
+    );
+
+    if (!response.ok) {
+      console.error("Brevo error:", response.status);
+      return false;
+    }
+
+    return true;
+
+  } catch (error) {
+    console.error("Email sending failed:", error);
+    return false;
+  }
+}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
