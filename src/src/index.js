@@ -381,7 +381,65 @@ await sendBrevoEmail(
         });
       }
 
-      // Update booking status
+            // Update booking status and notify customer by email
+      if (url.pathname === "/api/admin/status" &&
+          request.method === "PATCH") {
+        const data = await request.json();
+
+        const allowed = [
+          "Pending", "Processing", "Confirmed", "Cancelled"
+        ];
+
+        if (!allowed.includes(data.status) || !data.reference) {
+          return json({ error: "Invalid reference or status." }, 400);
+        }
+
+        const oldBooking = await env.DB.prepare(`
+          SELECT booking_reference, customer_name, email,
+                 service, travel_date, destination, status
+          FROM bookings
+          WHERE booking_reference = ?
+        `).bind(data.reference).first();
+
+        if (!oldBooking) {
+          return json({ error: "Booking not found." }, 404);
+        }
+
+        const result = await env.DB.prepare(
+          "UPDATE bookings SET status = ? WHERE booking_reference = ?"
+        ).bind(data.status, data.reference).run();
+
+        if (result.meta.changes > 0 &&
+            oldBooking.email &&
+            oldBooking.status !== data.status &&
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(oldBooking.email)) {
+
+          const statusMessage = `
+            <h2>Booking Status Updated</h2>
+            <p>Dear ${escapeHtml(oldBooking.customer_name)},</p>
+            <p>Your booking status has been updated.</p>
+            <p><b>Reference:</b> ${escapeHtml(oldBooking.booking_reference)}</p>
+            <p><b>Service:</b> ${escapeHtml(oldBooking.service)}</p>
+            <p><b>Destination:</b> ${escapeHtml(oldBooking.destination || "Not specified")}</p>
+            <p><b>Travel Date:</b> ${escapeHtml(oldBooking.travel_date || "Not specified")}</p>
+            <p><b>Previous Status:</b> ${escapeHtml(oldBooking.status)}</p>
+            <p><b>New Status:</b> ${escapeHtml(data.status)}</p>
+            <p>Thank you for choosing JIJASAM ENTERPRISE NIG LTD.</p>
+          `;
+
+          await sendBrevoEmail(
+            env,
+            oldBooking.email,
+            `Your Booking Status Updated - ${oldBooking.booking_reference}`,
+            statusMessage
+          );
+        }
+
+        return json({
+          success: true,
+          updated: result.meta.changes
+        });
+      }
       if (url.pathname === "/api/admin/status" &&
           request.method === "PATCH") {
         const data = await request.json();
