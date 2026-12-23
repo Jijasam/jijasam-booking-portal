@@ -371,7 +371,7 @@ await sendBrevoEmail(
   `Your ${oldRequest.service_category} Request Status Updated - ${oldRequest.request_reference}`,
   statusMessage
 )
-);
+
 }
 
         return json({
