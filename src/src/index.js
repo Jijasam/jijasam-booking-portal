@@ -351,7 +351,7 @@ const result = await env.DB.prepare(
 if (result.meta.changes > 0 &&
 oldRequest.email &&
 oldRequest.status !== data.status &&
-/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(oldRequest.email) {
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(oldRequest.email)) {
 
 const statusMessage = `
   <h2>Service Request Status Updated</h2>
@@ -370,7 +370,7 @@ await sendBrevoEmail(
   oldRequest.email,
   `Your ${oldRequest.service_category} Request Status Updated - ${oldRequest.request_reference}`,
   statusMessage
-);
+)
 );
 }
 
