@@ -181,7 +181,47 @@ if (url.pathname === "/api/service-requests" &&
       service,
       String(data.details || "")
     ).run();
+const customerEmail = String(data.email || "").trim();
 
+const companyMessage = `
+  <h2>New NIN/BVN Service Request</h2>
+  <p><b>Reference:</b> ${escapeHtml(reference)}</p>
+  <p><b>Customer:</b> ${escapeHtml(name)}</p>
+  <p><b>Phone:</b> ${escapeHtml(phone)}</p>
+  <p><b>Email:</b> ${escapeHtml(customerEmail || "Not provided")}</p>
+  <p><b>Category:</b> ${escapeHtml(category)}</p>
+  <p><b>Service:</b> ${escapeHtml(service)}</p>
+  <p><b>Details:</b> ${escapeHtml(data.details || "Not provided")}</p>
+  <p><b>Status:</b> Pending</p>
+`;
+
+await sendBrevoEmail(
+  env,
+  "jijasamenterprisenigltd@gmail.com",
+  `New ${category} Service Request - ${reference}`,
+  companyMessage
+);
+
+if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+  const customerMessage = `
+    <h2>Service Request Received</h2>
+    <p>Dear ${escapeHtml(name)},</p>
+    <p>Thank you for choosing JIJASAM ENTERPRISE NIG LTD.</p>
+    <p>Your service request has been received successfully.</p>
+    <p><b>Reference:</b> ${escapeHtml(reference)}</p>
+    <p><b>Category:</b> ${escapeHtml(category)}</p>
+    <p><b>Service:</b> ${escapeHtml(service)}</p>
+    <p><b>Status:</b> Pending</p>
+    <p>Please keep your reference number to track your request.</p>
+  `;
+
+  await sendBrevoEmail(
+    env,
+    customerEmail,
+    `${category} Service Request Received - ${reference}`,
+    customerMessage
+  );
+}
     return json({
       success: true,
       request_reference: reference,
