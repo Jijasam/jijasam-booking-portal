@@ -373,7 +373,7 @@ await sendBrevoEmail(
 
 )
 
-};
+
 
         return json({
           success: true,
