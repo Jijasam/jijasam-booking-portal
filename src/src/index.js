@@ -440,27 +440,7 @@ await sendBrevoEmail(
           updated: result.meta.changes
         });
       }
-      if (url.pathname === "/api/admin/status" &&
-          request.method === "PATCH") {
-        const data = await request.json();
-
-        const allowed = [
-          "Pending", "Processing", "Confirmed", "Cancelled"
-        ];
-
-        if (!allowed.includes(data.status) || !data.reference) {
-          return json({ error: "Invalid reference or status." }, 400);
-        }
-
-        const result = await env.DB.prepare(
-          "UPDATE bookings SET status = ? WHERE booking_reference = ?"
-        ).bind(data.status, data.reference).run();
-
-        return json({
-          success: true,
-          updated: result.meta.changes
-        });
-      }
+      
     }
 
     // Serve the existing website
