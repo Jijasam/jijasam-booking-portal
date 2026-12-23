@@ -368,8 +368,7 @@ const statusMessage = `
 await sendBrevoEmail(
 env,
 oldRequest.email,
-"Your ${oldRequest.service_category} Request Status Updated - ${oldRequest.request_reference}",
-statusMessage
+`Your ${oldRequest.service_category} Request Status Updated - ${oldRequest.request_reference}`,
 );
 }
 
