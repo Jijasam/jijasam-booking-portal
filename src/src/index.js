@@ -371,7 +371,7 @@ await sendBrevoEmail(
   statusMessage
 );
 
-)
+}
 
 
 
