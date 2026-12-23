@@ -372,7 +372,7 @@ await sendBrevoEmail(
   statusMessage
 )
 
-}
+};
 
         return json({
           success: true,
