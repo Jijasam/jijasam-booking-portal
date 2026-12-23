@@ -153,10 +153,13 @@ th {
 
 <script>
 let adminToken = "";
-
-function showMessage(message) {let inactivityTimer;
+let inactivityTimer;
 
 const INACTIVITY_LIMIT = 15 * 60 * 1000;
+
+function showMessage(message) {
+    document.getElementById("message").textContent = message;
+}
 
 function resetActivityTimer() {
     if (!adminToken) return;
@@ -173,8 +176,6 @@ function resetActivityTimer() {
 .forEach(event => {
     document.addEventListener(event, resetActivityTimer);
 });
-    document.getElementById("message").textContent = message;
-}
 
 function login() {
     const token = document.getElementById("token").value.trim();
