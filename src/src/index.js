@@ -338,9 +338,30 @@ if (url.pathname === "/api/track" && request.method === "GET") {
           return json({ error: "Invalid reference or status." }, 400);
         }
 
-        const result = await env.DB.prepare(
-          "UPDATE service_requests SET status = ? WHERE request_reference = ?"
-        ).bind(data.status, data.reference).run();
+        const oldRequest = await env.DB.prepare("SELECT request_reference, customer_name, email, service_category, service_type, status FROM service_requests WHERE request_reference = ?").bind(data.reference).first();
+
+if (!oldRequest) {
+return json({ error: "Service request not found." }, 404);
+}
+
+const result = await env.DB.prepare(
+"UPDATE service_requests SET status = ? WHERE request_reference = ?"
+).bind(data.status, data.reference).run();
+
+if (result.meta.changes > 0 &&
+oldRequest.email &&
+oldRequest.status !== data.status &&
+/^[^\s@]+@[^\s@]+.[^\s@]+$/.test(oldRequest.email)) {
+
+const statusMessage = "<h2>Service Request Status Updated</h2> <p>Dear ${escapeHtml(oldRequest.customer_name)},</p> <p>Your service request status has been updated.</p> <p><b>Reference:</b> ${escapeHtml(oldRequest.request_reference)}</p> <p><b>Category:</b> ${escapeHtml(oldRequest.service_category)}</p> <p><b>Service:</b> ${escapeHtml(oldRequest.service_type)}</p> <p><b>Previous Status:</b> ${escapeHtml(oldRequest.status)}</p> <p><b>New Status:</b> ${escapeHtml(data.status)}</p> <p>Thank you for choosing JIJASAM ENTERPRISE NIG LTD.</p>";
+
+await sendBrevoEmail(
+env,
+oldRequest.email,
+"Your ${oldRequest.service_category} Request Status Updated - ${oldRequest.request_reference}",
+statusMessage
+);
+}
 
         return json({
           success: true,
