@@ -364,12 +364,13 @@ const statusMessage = `
   <p><b>New Status:</b> ${escapeHtml(data.status)}</p>
   <p>Thank you for choosing JIJASAM ENTERPRISE NIG LTD.</p>
 `;
-
 await sendBrevoEmail(
   env,
   oldRequest.email,
   `Your ${oldRequest.service_category} Request Status Updated - ${oldRequest.request_reference}`,
   statusMessage
+);
+
 )
 
 };
