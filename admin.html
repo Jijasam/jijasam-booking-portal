@@ -190,7 +190,9 @@ function login() {
     loadServiceRequests();
 }
 
-function logout() {
+ function logout() {
+    clearTimeout(inactivityTimer);
+ 
     adminToken = "";
     document.getElementById("token").value = "";
 
