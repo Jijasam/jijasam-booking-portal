@@ -154,7 +154,25 @@ th {
 <script>
 let adminToken = "";
 
-function showMessage(message) {
+function showMessage(message) {let inactivityTimer;
+
+const INACTIVITY_LIMIT = 15 * 60 * 1000;
+
+function resetActivityTimer() {
+    if (!adminToken) return;
+
+    clearTimeout(inactivityTimer);
+
+    inactivityTimer = setTimeout(() => {
+        logout();
+        showMessage("Automatically logged out after 15 minutes of inactivity.");
+    }, INACTIVITY_LIMIT);
+}
+
+["click", "mousemove", "keypress", "scroll", "touchstart"]
+.forEach(event => {
+    document.addEventListener(event, resetActivityTimer);
+});
     document.getElementById("message").textContent = message;
 }
 
