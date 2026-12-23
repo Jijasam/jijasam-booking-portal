@@ -353,7 +353,17 @@ oldRequest.email &&
 oldRequest.status !== data.status &&
 /^[^\s@]+@[^\s@]+.[^\s@]+$/.test(oldRequest.email)) {
 
-const statusMessage = "<h2>Service Request Status Updated</h2> <p>Dear ${escapeHtml(oldRequest.customer_name)},</p> <p>Your service request status has been updated.</p> <p><b>Reference:</b> ${escapeHtml(oldRequest.request_reference)}</p> <p><b>Category:</b> ${escapeHtml(oldRequest.service_category)}</p> <p><b>Service:</b> ${escapeHtml(oldRequest.service_type)}</p> <p><b>Previous Status:</b> ${escapeHtml(oldRequest.status)}</p> <p><b>New Status:</b> ${escapeHtml(data.status)}</p> <p>Thank you for choosing JIJASAM ENTERPRISE NIG LTD.</p>";
+const statusMessage = `
+  <h2>Service Request Status Updated</h2>
+  <p>Dear ${escapeHtml(oldRequest.customer_name)},</p>
+  <p>Your service request status has been updated.</p>
+  <p><b>Reference:</b> ${escapeHtml(oldRequest.request_reference)}</p>
+  <p><b>Category:</b> ${escapeHtml(oldRequest.service_category)}</p>
+  <p><b>Service:</b> ${escapeHtml(oldRequest.service_type)}</p>
+  <p><b>Previous Status:</b> ${escapeHtml(oldRequest.status)}</p>
+  <p><b>New Status:</b> ${escapeHtml(data.status)}</p>
+  <p>Thank you for choosing JIJASAM ENTERPRISE NIG LTD.</p>
+`;
 
 await sendBrevoEmail(
 env,
