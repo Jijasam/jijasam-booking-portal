@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
+<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">  <url>
     <loc>https://jijasam-booking-portal.jijasamenterprisenigltd.workers.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-</urlset>
+  </url>  <url>
+    <loc>https://jijasam-booking-portal.jijasamenterprisenigltd.workers.dev/Privacy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>  <url>
+    <loc>https://jijasam-booking-portal.jijasamenterprisenigltd.workers.dev/Terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url></urlset>
