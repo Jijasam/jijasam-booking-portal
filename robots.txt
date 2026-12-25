@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jijasam-booking-portal.jijasamenterprisenigltd.workers.dev/sitemap.xml
