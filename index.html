@@ -1,861 +1,1055 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="google-site-verification" content="PyKYryLml9Moxlg67hOqHWQxnQ47A4bUOcvYqc6eTSk">
-<meta name="msvalidate.01" content="3323EF0BB06C1CB7C02D8F83F00E4B8D">
-<meta name="description" content="JIJASAM ENTERPRISE NIG LTD offers flight booking, hotel reservations, visa assistance, Hajj and Umrah, tourism and selected customer support services in Nigeria."><title>JIJASAM ENTERPRISE NIG LTD | Your Journey, Our Expert Guidance</title><style>
-:root {
-    --navy:#081d38;
-    --blue:#123b68;
-    --gold:#d4af37;
-    --light:#eaf2f8;
-    --white:#ffffff;
-    --text:#263445;
-    --muted:#64748b;
-    --border:#dce5ee;
-}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<meta name="google-site-verification" content="PyKYryLml9Moxlg67hOqHWQxnQ47A4bUOcvYqc6eTSk" />
+<meta name="msvalidate.01" content="3323EF0BB06C1CB7C02D8F83F00E4B8D" />
+<meta name="description" content="JIJASAM ENTERPRISE NIG LTD offers domestic and international flight booking, hotel reservations, visa assistance, Hajj and Umrah travel, tourism and travel support services in Nigeria.">
+
+<title>JIJASAM ENTERPRISE NIG LTD | Flight Booking, Visa, Hajj & Umrah</title>
+<style>
 * {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family:Arial,Helvetica,sans-serif;
-    color:var(--text);
-    background:#fff;
-    line-height:1.6;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172b43;
 }
 
-a {text-decoration:none;}
-
-button,input,select,textarea {font:inherit;}
-
-[hidden] {display:none!important;}
-
-.container {
-    width:90%;
-    max-width:1150px;
-    margin:auto;
+:root {
+    --navy: #081d38;
+    --blue: #123b68;
+    --gold: #d4af37;
+    --light: #eaf2f8;
+    --white: #ffffff;
 }
 
 header {
-    background:var(--navy);
-    color:white;
-    padding:18px 0;
+    background: var(--navy);
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
 }
 
-.header-content {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    flex-wrap:wrap;
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 }
 
-.logo-area {
-    display:flex;
-    align-items:center;
-    gap:12px;
+.logo-icon {
+    width: 58px;
+    height: 58px;
 }
 
-.logo-area svg {
-    width:55px;
-    height:55px;
+.logo-text {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.logo-text h1 {
-    font-size:21px;
-    color:white;
+.gold {
+    color: var(--gold);
 }
 
-.logo-text p {
-    color:var(--gold);
-    font-size:12px;
-    letter-spacing:1px;
+.tagline {
+    color: #eaf2f8;
+    margin: 9px 0 0;
+    font-size: 14px;
+    letter-spacing: 1px;
 }
 
 nav {
-    background:#122c4d;
-    padding:14px 10px;
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:18px;
-    position:sticky;
-    top:0;
-    z-index:20;
+    background: #122c4d;
+    padding: 15px 8px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 nav a {
-    color:white;
-    font-size:14px;
-    font-weight:bold;
+    color: white;
+    text-decoration: none;
+    margin: 0 11px;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-nav a:hover {color:var(--gold);}
+nav a:hover {
+    color: var(--gold);
+}
 
 .hero {
-    background:
-    linear-gradient(rgba(8,29,56,.82),rgba(8,29,56,.82)),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=85");
-    background-size:cover;
-    background-position:center;
-    color:white;
-    text-align:center;
-    padding:100px 20px;
+    background: linear-gradient(135deg, #eaf2f8, #d7e8f5);
+    padding: 75px 20px;
+    text-align: center;
 }
 
-.hero h2 {
-    font-size:39px;
-    margin-bottom:15px;
+.hero-content {
+    max-width: 780px;
+    margin: auto;
+}
+
+.hero-label {
+    display: inline-block;
+    background: white;
+    color: #123b68;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    color: var(--navy);
+    font-size: 38px;
+    line-height: 1.25;
+    margin: 22px 0 15px;
 }
 
 .hero p {
-    max-width:720px;
-    margin:0 auto 25px;
-    font-size:17px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+    color: #40566c;
+    font-size: 16px;
 }
 
-.btn {
-    display:inline-block;
-    background:var(--gold);
-    color:var(--navy);
-    padding:13px 25px;
-    border-radius:5px;
-    font-weight:bold;
-    border:0;
-    cursor:pointer;
+.button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 15px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 22px;
+    transition: 0.3s;
 }
 
-.btn:hover {background:#f0d77b;}
+.button:hover {
+    background: #bd9825;
+    transform: translateY(-2px);
+}
 
-section {padding:60px 0;}
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 20px;
+}
 
-.section-title {
-    text-align:center;
-    color:var(--navy);
-    font-size:29px;
-    margin-bottom:12px;
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #0000000c;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 26px;
 }
 
 .section-intro {
-    text-align:center;
-    max-width:760px;
-    margin:0 auto 30px;
-    color:var(--muted);
+    color: #66788a;
+    line-height: 1.7;
 }
 
-.gallery-grid,
-.price-grid,
-.services-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:22px;
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
 }
 
-.gallery-card,
-.price-card,
-.service-card,
-.form-card {
-    background:white;
-    border-radius:9px;
-    box-shadow:0 4px 15px rgba(0,0,0,.07);
-    overflow:hidden;
+.service {
+    background: #f0f5fa;
+    padding: 23px;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    transition: 0.3s;
 }
 
-.gallery-card img {
-    width:100%;
-    height:190px;
-    object-fit:cover;
-    display:block;
+.service:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px #00000012;
 }
 
-.gallery-card h3 {
-    padding:15px 15px 5px;
-    color:var(--navy);
+.service h3 {
+    color: var(--navy);
+    margin-top: 0;
 }
 
-.gallery-card p {
-    padding:0 15px 18px;
-    color:var(--muted);
-    font-size:14px;
+.service p {
+    color: #53677b;
+    line-height: 1.7;
+    font-size: 14px;
 }
 
-.prices-section {background:var(--light);}
-
-.price-card,.service-card {padding:23px;}
-
-.price-card h3,
-.service-card h3 {
-    color:var(--navy);
-    margin-bottom:12px;
+form label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+    color: var(--navy);
 }
 
-.price-card ul {list-style:none;}
-
-.price-card li {
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    padding:9px 0;
-    border-bottom:1px solid var(--border);
-    font-size:14px;
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
 }
 
-.price-card li strong {
-    color:var(--blue);
-    white-space:nowrap;
+textarea {
+    min-height: 100px;
 }
 
-.service-card p {
-    color:var(--muted);
-    font-size:14px;
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #d4af37;
+    border-color: transparent;
 }
 
-.price-notice {
-    background:#fff8e5;
-    border-left:4px solid var(--gold);
-    padding:16px;
-    margin:22px auto;
-    border-radius:5px;
-    font-size:14px;
-    max-width:950px;
+button {
+    background: var(--navy);
+    color: white;
+    border: 0;
+    padding: 16px;
+    width: 100%;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 22px;
+    cursor: pointer;
 }
 
-.form-card {
-    padding:28px;
-    max-width:850px;
-    margin:auto;
-}
-
-.form-group {margin:16px 0;}
-
-.form-group label {
-    display:block;
-    font-weight:bold;
-    color:var(--navy);
-    margin-bottom:7px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width:100%;
-    padding:12px;
-    border:1px solid var(--border);
-    border-radius:5px;
-    background:white;
-}
-
-.form-group textarea {
-    min-height:110px;
-    resize:vertical;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline:2px solid var(--gold);
-}
-
-.form-card button {
-    width:100%;
-    padding:14px;
-    background:var(--navy);
-    color:white;
-    border:0;
-    border-radius:5px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:12px;
-}
-
-.form-card button:disabled {
-    opacity:.55;
-    cursor:not-allowed;
+button:hover {
+    background: var(--blue);
 }
 
 .note {
-    color:var(--muted);
-    font-size:13px;
-    margin-top:12px;
+    font-size: 13px;
+    color: #66788a;
+    line-height: 1.7;
+}
+.price-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
 }
 
-.form-message {
-    margin-top:15px;
-    padding:12px;
-    border-radius:5px;
-    overflow-wrap:anywhere;
+.price-list p {
+    background: #f0f5fa;
+    border-left: 4px solid var(--gold);
+    padding: 15px;
+    margin: 0;
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.6;
 }
 
+.price-list strong {
+    color: var(--blue);
+    white-space: nowrap;
+}
+
+#prices h3 {
+    color: var(--navy);
+    margin-top: 30px;
+}
 .contact-box {
-    background:var(--light);
-    padding:22px;
-    border-radius:8px;
-    line-height:2;
+    background: #f0f5fa;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 1.9;
 }
 
 footer {
-    background:var(--navy);
-    color:white;
-    text-align:center;
-    padding:35px 15px;
-    line-height:2;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 1.9;
 }
 
-footer a {color:var(--gold);}
-
-@media(max-width:700px) {
-    .header-content {justify-content:center;}
-    .logo-text h1 {font-size:18px;}
-    .hero {padding:70px 18px;}
-    .hero h2 {font-size:29px;}
-    nav {gap:12px;}
-    nav a {font-size:12px;}
-    .form-card {padding:19px;}
+footer a {
+    color: var(--gold);
 }
-</style></head><body><header>
-<div class="container header-content"><div class="logo-area">
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-<circle cx="50" cy="50" r="44" fill="none" stroke="#d4af37" stroke-width="4"/>
-<ellipse cx="50" cy="50" rx="20" ry="44" fill="none" stroke="white" stroke-width="2"/>
-<path d="M8 50H92 M23 25Q50 35 77 25 M23 75Q50 65 77 75" stroke="white" fill="none" stroke-width="2"/>
-<path d="M28 48L48 43L67 25L72 26L61 46L76 53L74 57L56 53L47 66L42 65L47 51L29 52Z" fill="#d4af37"/>
-</svg><div class="logo-text">
-<h1>JIJASAM ENTERPRISE</h1>
-<p>NIG LTD</p>
+
+.footer-brand {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .logo-text {
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .hero {
+        padding: 55px 18px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    nav a {
+        margin: 0 5px;
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+
+<svg class="logo-icon" viewBox="0 0 100 100"
+xmlns="http://www.w3.org/2000/svg">
+
+<circle cx="50" cy="50" r="44"
+fill="none" stroke="#d4af37" stroke-width="4"/>
+
+<ellipse cx="50" cy="50" rx="20" ry="44"
+fill="none" stroke="#ffffff" stroke-width="2"/>
+
+<path d="M8 50 H92"
+stroke="#ffffff" stroke-width="2"/>
+
+<path d="M23 25 Q50 35 77 25"
+stroke="#ffffff" fill="none" stroke-width="2"/>
+
+<path d="M23 75 Q50 65 77 75"
+stroke="#ffffff" fill="none" stroke-width="2"/>
+
+<path d="M28 48 L48 43 L67 25 L72 26
+L61 46 L76 53 L74 57 L56 53
+L47 66 L42 65 L47 51 L29 52 Z"
+fill="#d4af37"/>
+
+</svg>
+
+<div class="logo-text">
+JIJASAM <span class="gold">ENTERPRISE</span>
 </div>
-</div><strong>Your Journey, Our Expert Guidance.</strong>
 
 </div>
-</header><nav>
+
+<p><strong>NIG LTD</strong></p>
+
+<p class="tagline">
+Your Journey, Our Expert Guidance.
+</p>
+
+</header>
+
+<nav>
 <a href="#home">Home</a>
 <a href="#services">Services</a>
-<a href="#prices">Our Prices</a>
+<a href="#prices">Our Prices</a>  
+<a href="#nin-bvn">NIN & BVN</a> 
 <a href="#booking">Book a Service</a>
-<a href="#tracking">Track Request</a>
+<a href="#track">Track Request</a>
 <a href="#contact">Contact</a>
-</nav><section class="hero" id="home">
-<div class="container">
-<h2>Welcome to JIJASAM ENTERPRISE</h2>
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<span class="hero-label">
+YOUR TRUSTED TRAVEL PARTNER
+</span>
+
+<h1>
+Welcome to JIJASAM ENTERPRISE
+</h1>
+
 <p>
 Your trusted travel and customer service partner.
-We provide travel booking assistance, hotel reservations,
-visa guidance, Hajj and Umrah support, tourism and selected
-customer services.
+We help individuals and families access domestic
+and international travel booking assistance,
+hotel reservations, visa guidance and other selected
+services with professional support.
 </p>
-<a class="btn" href="#booking">BOOK A SERVICE</a>
+
+<a class="button" href="#booking">
+BOOK A SERVICE
+</a>
+
 </div>
-</section><section>
-<div class="container">
-<h2 class="section-title">Explore the World with JIJASAM</h2>
-<p class="section-intro">Your journey begins with the right support.</p><div class="gallery-grid">
-<div class="gallery-card">
-<img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85" alt="Airplane">
-<h3>Flight Booking</h3>
-<p>Domestic and international flight assistance.</p>
-</div>
-<div class="gallery-card">
-<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85" alt="Hotel">
-<h3>Hotel Reservation</h3>
-<p>Hotel search and reservation assistance.</p>
-</div>
-<div class="gallery-card">
-<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85" alt="Tourism">
-<h3>Tourism</h3>
-<p>Tourism and holiday arrangement assistance.</p>
-</div>
-<div class="gallery-card">
-<img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85" alt="Makkah">
-<h3>Hajj & Umrah</h3>
-<p>Guidance for pilgrimage travel arrangements.</p>
-</div>
-</div>
-</div>
-</section><section class="prices-section" id="prices">
-<div class="container">
-<h2 class="section-title">Our Service Prices</h2>
-<p class="section-intro">Proposed / Temporary JIJASAM Service Charges</p><div class="price-grid">
-<div class="price-card">
-<h3>Travel Services</h3>
-<ul>
-<li>Domestic Flight <strong>₦3,000</strong></li>
-<li>International Flight <strong>₦5,000</strong></li>
-<li>Hotel Reservation <strong>₦3,000</strong></li>
-<li>Visa Assistance <strong>₦10,000</strong></li>
-<li>Hajj & Umrah <strong>₦15,000</strong></li>
-<li>Tourism Arrangement <strong>₦10,000</strong></li>
-<li>Airport Pickup <strong>₦3,000</strong></li>
-<li>Travel Consultation <strong>₦3,000</strong></li>
-<li>Special Request <strong>On Request</strong></li>
-</ul>
-</div><div class="price-card">
-<h3>NIN Assistance</h3>
-<ul>
-<li>NIN Validation <strong>₦1,500</strong></li>
-<li>NIN Slip PDF / Reprint <strong>₦300</strong></li>
-<li>NIN Retrieval <strong>₦5,000</strong></li>
-<li>NIN Name Correction <strong>₦3,000</strong></li>
-<li>NIN Date of Birth <strong>₦3,000</strong></li>
-<li>NIN Address Correction <strong>₦2,500</strong></li>
-</ul>
-</div><div class="price-card">
-<h3>BVN Assistance</h3>
-<ul>
-<li>BVN Validation <strong>₦1,500</strong></li>
-<li>BVN Retrieval <strong>₦5,000</strong></li>
-<li>BVN Name Correction <strong>₦3,000</strong></li>
-<li>BVN Date of Birth <strong>₦3,000</strong></li>
-</ul>
-</div>
-      <div class="price-notice">
-      <strong>Important Price Notice:</strong>
-      All prices displayed are temporary proposed JIJASAM assistance charges
-      and are subject to change. The final service charge will be confirmed
-      by JIJASAM ENTERPRISE NIG LTD before payment. Any applicable official
-      fees and external travel costs are separate. Do not make payment until
-      you receive an official quotation.
-    </div>  
-</div>
-</section><section id="services">
-<div class="container">
-<h2 class="section-title">Our Services</h2>
-<p class="section-intro">Professional assistance for your travel and selected service needs.</p><div class="services-grid">
-<div class="service-card">
-<h3>Flight Booking</h3>
-<p>Domestic and international flight booking assistance.</p>
-</div>
-<div class="service-card">
-<h3>Hotel Reservation</h3>
-<p>Hotel search and reservation assistance.</p>
-</div>
-<div class="service-card">
-<h3>Visa Assistance</h3>
-<p>Visa information and application guidance. Approval is determined by the relevant authorities.</p>
-</div>
-<div class="service-card">
-<h3>Hajj & Umrah</h3>
-<p>Guidance and assistance with pilgrimage travel arrangements.</p>
-</div>
-<div class="service-card">
-<h3>Tourism</h3>
-<p>Tourism information and travel package assistance.</p>
-</div>
-<div class="service-card">
-<h3>NIN & BVN Assistance</h3>
-<p>Selected information and assistance, subject to official authorization.</p>
-</div>
-</div>
-</div>
+
 </section>
+    <style>
+.travel-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    padding: 25px 15px;
+}
+.travel-gallery .gallery-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+.travel-gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+.gallery-card h3 {
+    color: #102d59;
+    padding: 15px;
+    margin: 0;
+    text-align: center;
+}
+.gallery-heading {
+    text-align: center;
+    color: #102d59;
+    padding: 20px 10px 5px;
+}
+</style>
 
-<!-- BOOKING SECTION -->
-<section id="booking" class="section">
-  <div class="container">
-    <h2>Book a Service</h2>
+<h2 class="gallery-heading">Explore the World with JIJASAM</h2>
 
-    <p class="section-intro">
-      Submit your travel booking request. Our team will contact you
-      to confirm availability and provide the final quotation.
-    </p>
+<div class="travel-gallery">
 
-    <div class="price-notice">
-      <strong>Important Price Notice:</strong>
-      All prices displayed are temporary proposed JIJASAM assistance
-      charges and are subject to change. The final service charge will
-      be confirmed by JIJASAM ENTERPRISE NIG LTD before payment.
-      Any applicable official fees and external travel costs are separate.
-      Do not make payment until you receive an official quotation.
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85"
+             alt="Airplane">
+        <h3>✈ Flight Booking</h3>
     </div>
 
-    <form id="bookingForm" class="form-card">
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85"
+             alt="Luxury Hotel">
+        <h3>🏨 Hotel Reservation</h3>
+    </div>
 
-      <div class="form-group">
-        <label for="serviceCategory">Service Category</label>
-        <select id="serviceCategory" required>
-          <option value="">Select a category</option>
-          <option value="Travel Services">Travel Services</option>
-          <option value="NIN Services">NIN Services</option>
-          <option value="BVN Services">BVN Services</option>
-        </select>
-      </div>
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85"
+             alt="Beautiful Holiday Destination">
+        <h3>🌴 Tourism & Holidays</h3>
+    </div>
 
-      <div class="form-group">
-        <label for="service">Select Service</label>
-        <select id="service" disabled required>
-          <option value="">Select a category first</option>
-        </select>
-      </div>
+    <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85"
+             alt="Makkah Holy Mosque">
+        <h3>🕋 Hajj & Umrah</h3>
+    </div>
 
-      <div id="identityPaymentNotice" class="price-notice" style="display:none;">
-        NIN and BVN services are temporarily unavailable for online
-        submission. Please contact JIJASAM ENTERPRISE NIG LTD for
-        information. Do not send your full NIN, BVN, OTP, PIN or password.
-        No payment should be made until an official quotation is provided.
-      </div>
+</div>
+<section class="container" id="prices">
+  <h2>Our Service Prices</h2>
+  <p>Proposed / Temporary JIJASAM Service Charges</p>
 
-      <div id="travelFields" style="display:none;">
-
-        <div class="form-group">
-          <label for="customerName">Full Name</label>
-          <input type="text" id="customerName" autocomplete="name">
-        </div>
-
-        <div class="form-group">
-          <label for="customerPhone">Phone Number</label>
-          <input type="tel" id="customerPhone" autocomplete="tel">
-        </div>
-
-        <div class="form-group">
-          <label for="customerEmail">Email Address</label>
-          <input type="email" id="customerEmail" autocomplete="email">
-        </div>
-
-        <div class="form-group">
-          <label for="customerLocation">Your Location</label>
-          <input type="text" id="customerLocation"
-                 placeholder="Enter your city or state">
-        </div>
-
-        <div class="form-group">
-          <label for="travelDate">Travel Date</label>
-          <input type="date" id="travelDate">
-        </div>
-
-        <div class="form-group">
-          <label for="destination">Destination / Route</label>
-          <input type="text" id="destination"
-                 placeholder="Example: Kaduna to Lagos">
-        </div>
-
-        <div class="form-group">
-          <label for="bookingDetails">Additional Details</label>
-          <textarea id="bookingDetails" rows="5"
-                    placeholder="Tell us more about your request"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label>
-            <input type="checkbox" id="bookingAgreement">
-            I agree to the
-            <a href="Terms.html" target="_blank">Terms and Conditions</a>
-            and
-            <a href="Privacy.html" target="_blank">Privacy Policy</a>.
-          </label>
-        </div>
-
-        <button type="submit" id="submitBtn" class="btn">
-          Submit Booking Request
-        </button>
-
-      </div>
-
-      <p id="formMessage" role="status" aria-live="polite"></p>
-
-    </form>
+  <h3>Travel Services</h3>
+  <div class="price-list">
+    <p>Domestic Flight Booking — <strong>₦3,000</strong></p>
+    <p>International Flight Booking — <strong>₦5,000</strong></p>
+    <p>Hotel Reservation — <strong>₦3,000</strong></p>
+    <p>Visa Assistance — <strong>₦10,000</strong></p>
+    <p>Hajj & Umrah Assistance — <strong>₦15,000</strong></p>
+    <p>Tourism Package Arrangement — <strong>₦10,000</strong></p>
+    <p>Airport Pickup Arrangement — <strong>₦3,000</strong></p>
+    <p>Travel Consultation — <strong>₦3,000</strong></p>
+    <p>Other Special Requests — <strong>Price on Request</strong></p>
   </div>
+
+  <h3>NIN & BVN Assistance</h3>
+  <div class="price-list">
+    <p>NIN Validation Assistance — <strong>₦1,500</strong></p>
+    <p>NIN Name Correction Assistance — <strong>₦3,000</strong></p>
+    <p>NIN Date of Birth Correction Assistance — <strong>₦3,000</strong></p>
+    <p>NIN Address Correction Assistance — <strong>₦2,500</strong></p>
+    <p>BVN Validation Assistance — <strong>₦1,500</strong></p>
+    <p>BVN Name Correction Assistance — <strong>₦3,000</strong></p>
+    <p>BVN Date of Birth Correction Assistance — <strong>₦3,000</strong></p>
+  </div>
+
+  <p><strong>Important Information:</strong> These are JIJASAM's proposed assistance charges, not official NIMC or bank fees. NIN/BVN services are subject to proper authorization. Flight tickets, hotel costs, visa fees, Hajj/Umrah packages, tourism packages and transport fares are separate and depend on the actual service requested. Final quotation will be confirmed before payment.</p>
+</section>
+<section class="container" id="services">
+
+<div class="card">
+
+<h2>Our Services</h2>
+
+<p class="section-intro">
+Explore our travel and customer support services.
+We are committed to helping you make your journey
+easier and more convenient.
+</p>
+
+<div class="services">
+
+<div class="service">
+<h3>✈ Flight Booking</h3>
+<p>
+Domestic and international flight booking assistance.
+</p>
+</div>
+
+<div class="service">
+<h3>🏨 Hotel Reservation</h3>
+<p>
+Hotel search and reservation assistance.
+</p>
+</div>
+
+<div class="service">
+<h3>🌍 Visa Assistance</h3>
+<p>
+Visa information, guidance and application support.
+Approval is determined by the relevant authorities.
+</p>
+</div>
+
+<div class="service">
+<h3>🕋 Hajj & Umrah</h3>
+<p>
+Guidance and assistance for Hajj and Umrah
+travel arrangements.
+</p>
+</div>
+
+<div class="service">
+<h3>🌴 Tourism</h3>
+<p>
+Tourism information and travel package assistance.
+</p>
+</div>
+
+<div class="service">
+<h3>📋 NIN & BVN Assistance</h3>
+<p>
+Information and assistance with available NIN and
+BVN services, subject to official authorization.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+<section class="container" id="nin-bvn">
+<div class="card">
+
+<h2>NIN & BVN Assistance</h2>
+
+<p class="section-intro">
+Request assistance with available NIN and BVN services.
+Complete the form below and our team will contact you.
+</p>
+
+<form id="identityForm">
+
+<label>Full Name</label>
+<input type="text" id="identityName" required>
+
+<label>Phone Number</label>
+<input type="tel" id="identityPhone" required>
+
+<label>Email Address (Optional)</label>
+<input type="email" id="identityEmail">
+
+<label>Select Service Category</label>
+<select id="identityCategory" required>
+<option value="">Choose NIN or BVN</option>
+<option value="NIN">NIN Services</option>
+<option value="BVN">BVN Services</option>
+</select>
+
+<label>Service Required</label>
+<select id="identityService" required>
+<option value="">First select NIN or BVN above</option>
+</select>
+
+<label>Location</label>
+<input type="text" id="identityLocation"
+placeholder="Enter your location" required>
+
+<label>Additional Information</label>
+<textarea id="identityDetails"
+placeholder="Describe the assistance you need"></textarea>
+
+<p class="note">
+Our NIN/BVN assistance charges are displayed on the Our Prices page.
+Official NIMC and bank fees, where applicable, are separate.
+Final quotation will be confirmed before payment.
+</p>
+
+<button type="submit">
+SEND NIN/BVN REQUEST ON WHATSAPP
+</button>
+
+</form>
+
+<p class="note">
+After WhatsApp opens, press SEND to deliver your request.
+</p>
+
+</div>
+</section>
+<section class="container" id="booking">
+
+<div class="card">
+
+<h2>Book a Service</h2>
+
+<p class="section-intro">
+Complete the form below to send your service
+request to JIJASAM ENTERPRISE.
+</p>
+
+<form id="bookingForm">
+
+<label>Full Name</label>
+<input type="text" id="name"
+placeholder="Enter your full name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone"
+placeholder="Enter your phone number" required>
+
+<label>Email Address (Optional)</label>
+<input type="email" id="email"
+placeholder="Enter your email address">
+
+<label>Select a Service</label>
+
+<select id="service" required>
+<option value="">Choose a service</option>
+<option>Domestic Flight Booking</option>
+<option>International Flight Booking</option>
+<option>Hotel Reservation</option>
+<option>Visa Assistance</option>
+<option>Hajj & Umrah</option>
+<option>Tourism Package</option>
+<option>Other Enquiry</option>
+</select>
+
+<label>Travel Date (If Applicable)</label>
+<input type="date" id="date">
+
+<label>Destination / Location (If Applicable)</label>
+<input type="text" id="destination"
+placeholder="Enter destination or location">
+
+<label>Additional Details</label>
+<textarea id="details"
+placeholder="Tell us what assistance you need"></textarea>
+
+<p class="note">
+Our service charges are displayed on the Our Prices page.
+Additional costs such as flight tickets, hotel stays,
+visa fees and travel packages vary. We will confirm
+your final quotation before payment.
+</p>
+
+<p class="note">
+For your security, do not enter your full NIN,
+BVN, OTP, bank PIN or password in this form.
+</p>
+
+<button type="submit">
+SEND BOOKING REQUEST ON WHATSAPP
+</button>
+
+</form>
+
+<p class="note">
+After WhatsApp opens, please press SEND to deliver
+your request to our company.
+</p>
+
+</div>
+</section>
+<section class="container" id="track">
+    <div class="card">
+
+        <h2>Track Your Request</h2>
+
+        <p class="section-intro">
+            Enter your booking or service request reference
+            number to check the current status.
+        </p>
+
+        <form id="trackingForm">
+
+            <label>Reference Number</label>
+
+            <input
+                type="text"
+                id="trackingReference"
+                placeholder="Example: JJS6C178D59"
+                required
+            >
+
+            <button type="submit" id="trackingButton">
+                CHECK STATUS
+            </button>
+
+        </form>
+
+        <div id="trackingResult" aria-live="polite"></div>
+
+    </div>
+</section>
+<section class="container" id="contact">
+
+<div class="card">
+
+<h2>Contact Us</h2>
+
+<div class="contact-box">
+
+<strong>Phone:</strong> 08029088874<br>
+
+<strong>WhatsApp:</strong> +234 811 315 1097<br>
+
+<strong>Email:</strong>
+jijasamenterprisenigltd@gmail.com
+
+</div>
+
+<a class="button"
+href="https://wa.me/2348113151097">
+CHAT WITH US ON WHATSAPP
+</a>
+
+</div>
 </section>
 
-<!-- TRACKING SECTION -->
-<section id="tracking" class="section">
-  <div class="container">
-    <h2>Track Your Request</h2>
-    <p>Enter your booking or service request reference number below.</p>
+<footer>
 
-    <form id="trackingForm">
-      <div class="form-group">
-        <label for="trackingReference">Reference Number</label>
-        <input type="text" id="trackingReference"
-               placeholder="Example: JJS12345678" required>
-      </div>
+<div class="footer-brand">
+JIJASAM ENTERPRISE NIG LTD
+</div>
 
-      <button type="submit" id="trackingButton" class="btn">
-        Track Request
-      </button>
-    </form>
+Your Journey, Our Expert Guidance.<br>
 
-    <div id="trackingResult" aria-live="polite"></div>
-  </div>
-</section>
+Phone: 08029088874<br>
 
-<!-- CONTACT SECTION -->
-<section id="contact" class="section">
-  <div class="container">
-    <h2>Contact Us</h2>
-    <p>
-      Contact JIJASAM ENTERPRISE NIG LTD for enquiries and assistance.
-    </p>
+Email: jijasamenterprisenigltd@gmail.com
 
-    <p><strong>Phone:</strong> 08029088874</p>
-    <p><strong>WhatsApp:</strong>
-      <a href="https://wa.me/2348113151097" target="_blank">
-        Chat with us on WhatsApp
-      </a>
-    </p>
-    <p><strong>Email:</strong>
-      <a href="mailto:jijasamenterprisenigltd@gmail.com">
-        jijasamenterprisenigltd@gmail.com
-      </a>
-    </p>
-  </div>
-</section>
+<p>
+<a href="Privacy.html">Privacy Policy</a> |
+<a href="Terms.html">Terms & Conditions</a> |
+<a href="#home">Back to Top</a>
+</p><p>
+© 2026 JIJASAM ENTERPRISE NIG LTD.
+All Rights Reserved.
+</p>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <p>&copy; <span id="currentYear"></span>
-      JIJASAM ENTERPRISE NIG LTD. All Rights Reserved.
-    </p>
-    <p>
-      <a href="Privacy.html">Privacy Policy</a> |
-      <a href="Terms.html">Terms and Conditions</a>
-    </p>
-    <p>Your Journey, Our Expert Guidance.</p>
-  </div>
 </footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const API_BASE =
-    "https://jijasam-booking-portal.jijasamenterprisenigltd.workers.dev";
+   
+document.getElementById("bookingForm")
+.addEventListener("submit", async function(e) {
 
-  const categorySelect = document.getElementById("serviceCategory");
-  const serviceSelect = document.getElementById("service");
-  const travelFields = document.getElementById("travelFields");
-  const identityNotice = document.getElementById("identityPaymentNotice");
-  const bookingForm = document.getElementById("bookingForm");
-  const formMessage = document.getElementById("formMessage");
-  const submitBtn = document.getElementById("submitBtn");
+    e.preventDefault();
 
-  document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
+    const button = this.querySelector("button[type='submit']");
+    button.disabled = true;
+    button.textContent = "Submitting...";
 
-  const today = new Date();
-  const localToday = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-  ).toISOString().split("T")[0];
-
-  document.getElementById("travelDate").min = localToday;
-
-  const services = {
-    "Travel Services": [
-      "Domestic Flight Booking",
-      "International Flight Booking",
-      "Hotel Reservation",
-      "Visa Assistance",
-      "Hajj and Umrah",
-      "Tourism",
-      "Airport Pickup",
-      "Travel Consultation",
-      "Other Travel Request"
-    ],
-    "NIN Services": [
-      "NIN Validation",
-      "NIN Slip PDF / Reprint Assistance",
-      "NIN Retrieval",
-      "NIN Name Correction",
-      "NIN Date of Birth Correction",
-      "NIN Address Correction"
-    ],
-    "BVN Services": [
-      "BVN Validation",
-      "BVN Retrieval",
-      "BVN Name Correction",
-      "BVN Date of Birth Correction"
-    ]
-  };
-
-  categorySelect.addEventListener("change", function () {
-    const category = categorySelect.value;
-
-    serviceSelect.innerHTML =
-      '<option value="">Select a service</option>';
-
-    serviceSelect.disabled = !category;
-
-    if (category && services[category]) {
-      services[category].forEach(function (item) {
-        const option = document.createElement("option");
-        option.value = item;
-        option.textContent = item;
-        serviceSelect.appendChild(option);
-      });
-    }
-
-    const isTravel = category === "Travel Services";
-    const isIdentity =
-      category === "NIN Services" || category === "BVN Services";
-
-    travelFields.style.display = isTravel ? "block" : "none";
-    identityNotice.style.display = isIdentity ? "block" : "none";
-
-    document.getElementById("customerName").required = isTravel;
-    document.getElementById("customerPhone").required = isTravel;
-    document.getElementById("customerEmail").required = isTravel;
-    document.getElementById("customerLocation").required = isTravel;
-    document.getElementById("travelDate").required = isTravel;
-    document.getElementById("destination").required = isTravel;
-    document.getElementById("bookingAgreement").required = isTravel;
-
-    formMessage.textContent = "";
-  });
-
-  bookingForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    if (categorySelect.value !== "Travel Services") {
-      formMessage.textContent =
-        "Online submission is currently available for travel bookings only.";
-      return;
-    }
-
-    if (!serviceSelect.value) {
-      formMessage.textContent = "Please select a service.";
-      return;
-    }
-
-    if (!document.getElementById("bookingAgreement").checked) {
-      formMessage.textContent =
-        "Please agree to the Terms and Conditions and Privacy Policy.";
-      return;
-    }
-
-    const details =
-      "Customer location: " +
-      document.getElementById("customerLocation").value.trim() +
-      "\nAdditional details: " +
-      document.getElementById("bookingDetails").value.trim();
-
-    const bookingData = {
-      name: document.getElementById("customerName").value.trim(),
-      phone: document.getElementById("customerPhone").value.trim(),
-      email: document.getElementById("customerEmail").value.trim(),
-      service: serviceSelect.value,
-      travel_date: document.getElementById("travelDate").value,
-      destination: document.getElementById("destination").value.trim(),
-      details: details
+    const booking = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        service: document.getElementById("service").value,
+        travel_date: document.getElementById("date").value,
+        destination: document.getElementById("destination").value,
+        details: document.getElementById("details").value
     };
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
-    formMessage.textContent = "";
-
     try {
-      const response = await fetch(API_BASE + "/api/bookings", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(bookingData)
-      });
+        const response = await fetch("/api/bookings", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(booking)
+        });
 
-      const result = await response.json();
+        const result = await response.json();
 
-      if (!response.ok) {
-        throw new Error(
-          result.message || result.error || "Unable to submit your request."
+        if (!response.ok) {
+            throw new Error(result.error || "Booking failed");
+        }
+
+        const reference = result.booking_reference;
+
+        const fields = [
+            "NEW BOOKING REQUEST - JIJASAM ENTERPRISE",
+            "",
+            "Reference: " + reference,
+            "Name: " + booking.name,
+            "Phone: " + booking.phone,
+            "Email: " + booking.email,
+            "Service: " + booking.service,
+            "Date: " + booking.travel_date,
+            "Destination: " + booking.destination,
+            "Details: " + booking.details
+        ];
+
+        const message = encodeURIComponent(fields.join("\n"));
+
+        alert(
+            "Your booking reference is: " + reference +
+            ". WhatsApp will open next. Please press SEND."
         );
-      }
 
-      formMessage.textContent =
-        "Your booking request was submitted successfully. Reference: " +
-        (result.booking_reference || "Please contact us for confirmation.") +
-        " Please keep your reference number.";
-
-      bookingForm.reset();
-      serviceSelect.innerHTML =
-        '<option value="">Select a category first</option>';
-      serviceSelect.disabled = true;
-      travelFields.style.display = "none";
-      identityNotice.style.display = "none";
+        window.open(
+            "https://wa.me/2348113151097?text=" + message,
+            "_blank"
+        );
 
     } catch (error) {
-      formMessage.textContent =
-        error.message || "An error occurred. Please try again.";
+        alert("Unable to submit booking. Please try again.");
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Booking Request";
+        button.disabled = false;
+        button.textContent = "SEND BOOKING REQUEST ON WHATSAPP";
     }
-  });
 
-  const trackingForm = document.getElementById("trackingForm");
-  const trackingButton = document.getElementById("trackingButton");
-  const trackingResult = document.getElementById("trackingResult");
+});
 
-  trackingForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+ document.getElementById("identityForm")
+.addEventListener("submit", async function(e) {
 
-    const reference = document
-      .getElementById("trackingReference")
-      .value.trim();
+    e.preventDefault();
+
+    const form = this;
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    const serviceRequest = {
+        name: document.getElementById("identityName").value.trim(),
+        phone: document.getElementById("identityPhone").value.trim(),
+        email: document.getElementById("identityEmail").value.trim(),
+        category: document.getElementById("identityCategory").value,
+        service: document.getElementById("identityService").value,
+        details:
+            "Location: " +
+            document.getElementById("identityLocation").value.trim() +
+            "\nAdditional information: " +
+            document.getElementById("identityDetails").value.trim()
+    };
+
+    try {
+
+        const response = await fetch("/api/service-requests", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(serviceRequest)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Request submission failed."
+            );
+        }
+
+        const reference = result.request_reference;
+
+        const fields = [
+            "NEW NIN/BVN REQUEST - JIJASAM ENTERPRISE",
+            "",
+            "Reference: " + reference,
+            "Name: " + serviceRequest.name,
+            "Phone: " + serviceRequest.phone,
+            "Email: " + serviceRequest.email,
+            "Category: " + serviceRequest.category,
+            "Service: " + serviceRequest.service,
+            "Location: " +
+                document.getElementById("identityLocation").value.trim(),
+            "Details: " +
+                document.getElementById("identityDetails").value.trim()
+        ];
+
+        const message = encodeURIComponent(fields.join("\n"));
+
+        alert(
+            "Your request reference is: " +
+            reference +
+            ". WhatsApp will open next. Please press SEND."
+        );
+
+        window.open(
+            "https://wa.me/2348113151097?text=" + message,
+            "_blank"
+        );
+
+    } catch (error) {
+
+        alert("Error: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = originalText;
+
+    }
+
+});
+const identityCategory = document.getElementById("identityCategory");
+const identityService = document.getElementById("identityService");
+
+identityCategory.addEventListener("change", function() {
+
+    const ninServices = [
+        "NIN Validation",
+        "NIN Name Correction",
+        "NIN Date of Birth Correction",
+        "NIN Address Correction",
+        "Other NIN Service"
+    ];
+
+    const bvnServices = [
+        "BVN Validation",
+        "BVN Name Correction",
+        "BVN Date of Birth Correction",
+        "Other BVN Service"
+    ];
+
+    const services = this.value === "NIN" ? ninServices :
+                     this.value === "BVN" ? bvnServices : [];
+
+    identityService.innerHTML =
+        '<option value="">Choose the service required</option>';
+
+    services.forEach(function(service) {
+        const option = document.createElement("option");
+        option.value = service;
+        option.textContent = service;
+        identityService.appendChild(option);
+    });
+
+});
+document.getElementById("date").min =
+new Date().toISOString().split("T")[0];
+document.getElementById("trackingForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const referenceInput =
+        document.getElementById("trackingReference");
+
+    const resultBox =
+        document.getElementById("trackingResult");
+
+    const button =
+        document.getElementById("trackingButton");
+
+    const reference = referenceInput.value.trim().toUpperCase();
 
     if (!reference) {
-      trackingResult.textContent = "Please enter your reference number.";
-      return;
+        alert("Please enter your reference number.");
+        return;
     }
 
-    trackingButton.disabled = true;
-    trackingButton.textContent = "Checking...";
-    trackingResult.textContent = "";
+    button.disabled = true;
+    button.textContent = "Checking...";
+
+    resultBox.textContent = "Checking your request...";
 
     try {
-      const response = await fetch(
-        API_BASE + "/api/track?reference=" + encodeURIComponent(reference)
-      );
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || result.error || "Request not found."
+        const response = await fetch(
+            "/api/track?reference=" + encodeURIComponent(reference)
         );
-      }
 
-      trackingResult.replaceChildren();
+        const result = await response.json();
 
-      const heading = document.createElement("h3");
-      heading.textContent = "Request Details";
-      trackingResult.appendChild(heading);
+        resultBox.replaceChildren();
 
-      const fields = [
-        ["Reference", result.booking_reference || result.request_reference || reference],
-        ["Service", result.service || result.service_type || "Not available"],
-        ["Status", result.status || "Not available"],
-        ["Date Submitted", result.created_at || "Not available"]
-      ];
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Reference number not found."
+            );
+        }
 
-      fields.forEach(function (field) {
-        const paragraph = document.createElement("p");
-        const label = document.createElement("strong");
-        label.textContent = field[0] + ": ";
-        paragraph.appendChild(label);
-        paragraph.appendChild(document.createTextNode(field[1]));
-        trackingResult.appendChild(paragraph);
-      });
+        const heading = document.createElement("h3");
+        heading.textContent = "Request Found";
+
+        resultBox.appendChild(heading);
+
+        const fields = [
+            ["Reference", result.reference],
+            ["Request Type", result.type],
+            ["Service", result.service || result.category],
+            ["Status", result.status],
+            ["Destination", result.destination],
+            ["Travel Date", result.travel_date],
+            ["Date Submitted", result.created_at]
+        ];
+
+        fields.forEach(function(field) {
+
+            if (field[1]) {
+
+                const paragraph = document.createElement("p");
+
+                paragraph.textContent =
+                    field[0] + ": " + field[1];
+
+                resultBox.appendChild(paragraph);
+            }
+
+        });
 
     } catch (error) {
-      trackingResult.textContent =
-        error.message || "Unable to track your request. Please try again.";
-    } finally {
-      trackingButton.disabled = false;
-      trackingButton.textContent = "Track Request";
-    }
-  });
 
-  // Open the booking section when a booking link is selected.
-  document.querySelectorAll('a[href="#booking"]').forEach(function (link) {
-    link.addEventListener("click", function () {
-      const section = document.getElementById("booking");
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
+        resultBox.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "CHECK STATUS";
+
+    }
+
 });
 </script>
 
 </body>
-</html>    
+</html> 
