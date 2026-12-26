@@ -451,25 +451,28 @@ customer services.
 </div>
 </div>
 </section>
+
 <!-- BOOKING SECTION -->
 <section id="booking" class="section">
   <div class="container">
     <h2>Book a Service</h2>
+
     <p class="section-intro">
       Submit your travel booking request. Our team will contact you
       to confirm availability and provide the final quotation.
     </p>
 
     <div class="price-notice">
-  <strong>Important Price Notice:</strong>
-  All prices displayed are temporary proposed JIJASAM assistance charges
-  and are subject to change. The final service charge will be confirmed
-  by JIJASAM ENTERPRISE NIG LTD before payment. Any applicable official
-  fees and external travel costs are separate. Do not make payment until
-  you receive an official quotation.
-</div>
+      <strong>Important Price Notice:</strong>
+      All prices displayed are temporary proposed JIJASAM assistance
+      charges and are subject to change. The final service charge will
+      be confirmed by JIJASAM ENTERPRISE NIG LTD before payment.
+      Any applicable official fees and external travel costs are separate.
+      Do not make payment until you receive an official quotation.
+    </div>
 
-    <form id="bookingForm">
+    <form id="bookingForm" class="form-card">
+
       <div class="form-group">
         <label for="serviceCategory">Service Category</label>
         <select id="serviceCategory" required>
@@ -480,42 +483,31 @@ customer services.
         </select>
       </div>
 
-     <div id="travelFields" style="display:none;">
-  <div class="form-group">
-    <label for="customerName">Full Name</label>
-    <input type="text" id="customerName" autocomplete="name">
-  </div> 
+      <div class="form-group">
+        <label for="service">Select Service</label>
+        <select id="service" disabled required>
+          <option value="">Select a category first</option>
+        </select>
+      </div>
 
-    <div id="identityPaymentNotice" class="price-notice" style="display:none;">
-  NIN and BVN services are temporarily unavailable for online
-  submission. Please contact JIJASAM ENTERPRISE NIG LTD for
-  information. Do not send your full NIN, BVN, OTP, PIN or password.
-  No payment should be made until an official quotation is provided.
-</div> 
+      <div id="identityPaymentNotice" class="price-notice" style="display:none;">
+        NIN and BVN services are temporarily unavailable for online
+        submission. Please contact JIJASAM ENTERPRISE NIG LTD for
+        information. Do not send your full NIN, BVN, OTP, PIN or password.
+        No payment should be made until an official quotation is provided.
+      </div>
 
-       <div class="form-group">
-  <label for="serviceCategory">Service Category</label>
-  <select id="serviceCategory" required>
-    <option value="">Select a category</option>
-    <option value="Travel Services">Travel Services</option>
-    <option value="NIN Services">NIN Services</option>
-    <option value="BVN Services">BVN Services</option>
-  </select>
-</div><div class="form-group">
-  <label for="service">Select Service</label>
-  <select id="service" disabled required>
-    <option value="">Select a category first</option>
-  </select>
-</div><div id="identityPaymentNotice" class="price-notice" style="display:none;">
-  NIN and BVN services are temporarily unavailable for online
-  submission. Please contact JIJASAM ENTERPRISE NIG LTD for
-  information. Do not send your full NIN, BVN, OTP, PIN or password.
-  No payment should be made until an official quotation is provided.
-</div><div id="travelFields" style="display:none;">
-  <div class="form-group">
-    <label for="customerName">Full Name</label>
-    <input type="text" id="customerName" autocomplete="name">
-  </div> 
+      <div id="travelFields" style="display:none;">
+
+        <div class="form-group">
+          <label for="customerName">Full Name</label>
+          <input type="text" id="customerName" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">Phone Number</label>
+          <input type="tel" id="customerPhone" autocomplete="tel">
+        </div>
 
         <div class="form-group">
           <label for="customerEmail">Email Address</label>
@@ -545,91 +537,25 @@ customer services.
                     placeholder="Tell us more about your request"></textarea>
         </div>
 
-        <form id="bookingForm" class="form-card">
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="bookingAgreement">
+            I agree to the
+            <a href="Terms.html" target="_blank">Terms and Conditions</a>
+            and
+            <a href="Privacy.html" target="_blank">Privacy Policy</a>.
+          </label>
+        </div>
 
-  <div class="form-group">
-    <label for="serviceCategory">Service Category</label>
-    <select id="serviceCategory" required>
-      <option value="">Select a category</option>
-      <option value="Travel Services">Travel Services</option>
-      <option value="NIN Services">NIN Services</option>
-      <option value="BVN Services">BVN Services</option>
-    </select>
-  </div>
+        <button type="submit" id="submitBtn" class="btn">
+          Submit Booking Request
+        </button>
 
-  <div class="form-group">
-    <label for="service">Select Service</label>
-    <select id="service" disabled required>
-      <option value="">Select a category first</option>
-    </select>
-  </div>
+      </div>
 
-  <div id="identityPaymentNotice" class="price-notice" style="display:none;">
-    NIN and BVN services are temporarily unavailable for online
-    submission. Please contact JIJASAM ENTERPRISE NIG LTD for
-    information. Do not send your full NIN, BVN, OTP, PIN or password.
-    No payment should be made until an official quotation is provided.
-  </div>
+      <p id="formMessage" role="status" aria-live="polite"></p>
 
-  <div id="travelFields" style="display:none;">
-
-    <div class="form-group">
-      <label for="customerName">Full Name</label>
-      <input type="text" id="customerName" autocomplete="name">
-    </div>
-
-    <div class="form-group">
-      <label for="customerPhone">Phone Number</label>
-      <input type="tel" id="customerPhone" autocomplete="tel">
-    </div>
-
-    <div class="form-group">
-      <label for="customerEmail">Email Address</label>
-      <input type="email" id="customerEmail" autocomplete="email">
-    </div>
-
-    <div class="form-group">
-      <label for="customerLocation">Your Location</label>
-      <input type="text" id="customerLocation"
-             placeholder="Enter your city or state">
-    </div>
-
-    <div class="form-group">
-      <label for="travelDate">Travel Date</label>
-      <input type="date" id="travelDate">
-    </div>
-
-    <div class="form-group">
-      <label for="destination">Destination / Route</label>
-      <input type="text" id="destination"
-             placeholder="Example: Kaduna to Lagos">
-    </div>
-
-    <div class="form-group">
-      <label for="bookingDetails">Additional Details</label>
-      <textarea id="bookingDetails" rows="5"
-                placeholder="Tell us more about your request"></textarea>
-    </div>
-
-    <div class="form-group">
-      <label>
-        <input type="checkbox" id="bookingAgreement">
-        I agree to the
-        <a href="Terms.html" target="_blank">Terms and Conditions</a>
-        and
-        <a href="Privacy.html" target="_blank">Privacy Policy</a>.
-      </label>
-    </div>
-
-    <button type="submit" id="submitBtn" class="btn">
-      Submit Booking Request
-    </button>
-
-  </div>
-
-  <p id="formMessage" role="status" aria-live="polite"></p>
-
-</form>
+    </form>
   </div>
 </section>
 
