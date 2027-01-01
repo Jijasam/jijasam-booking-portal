@@ -13,9 +13,7 @@
     --gold: #d4af37;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -36,9 +34,7 @@ header h1 {
     font-size: 24px;
 }
 
-header p {
-    color: var(--gold);
-}
+header p { color: var(--gold); }
 
 .container {
     max-width: 700px;
@@ -53,9 +49,7 @@ header p {
     box-shadow: 0 4px 18px #0000000c;
 }
 
-h2 {
-    color: var(--navy);
-}
+h2, h3 { color: var(--navy); }
 
 label {
     display: block;
@@ -72,8 +66,54 @@ input, select, textarea {
     font-size: 15px;
 }
 
-textarea {
-    min-height: 100px;
+textarea { min-height: 100px; }
+
+.price-box {
+    display: none;
+    background: #eef5ff;
+    border: 1px solid #cbdcf2;
+    border-left: 5px solid var(--gold);
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.price-box strong {
+    display: block;
+    font-size: 23px;
+    color: var(--navy);
+    margin-top: 8px;
+}
+
+.payment-box {
+    margin-top: 25px;
+    padding: 18px;
+    border: 1px solid #e0e5eb;
+    border-radius: 8px;
+}
+
+.payment-option {
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 12px;
+    border: 1px solid #dce2e8;
+}
+
+.coming-soon {
+    color: #b07800;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.notice {
+    background: #fff8e6;
+    border: 1px solid #f0d58b;
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 button {
@@ -86,11 +126,11 @@ button {
     font-size: 16px;
     font-weight: bold;
     margin-top: 22px;
-    cursor: pointer;
 }
 
 button:disabled {
-    opacity: 0.6;
+    background: #8793a1;
+    cursor: not-allowed;
 }
 
 .note {
@@ -113,6 +153,10 @@ footer {
     text-align: center;
     padding: 25px;
 }
+
+@media(max-width:480px) {
+    .card { padding: 20px; }
+}
 </style>
 </head>
 
@@ -129,8 +173,7 @@ footer {
 <h2>Book a Service</h2>
 
 <p>
-Complete the form below to send your booking request.
-Our team will contact you for confirmation.
+Select your preferred service to view its temporary assistance charge.
 </p>
 
 <form id="bookingForm">
@@ -147,14 +190,22 @@ Our team will contact you for confirmation.
 <label>Select a Service</label>
 <select id="service" required>
 <option value="">Choose a service</option>
-<option>Domestic Flight Booking</option>
-<option>International Flight Booking</option>
-<option>Hotel Reservation</option>
-<option>Visa Assistance</option>
-<option>Hajj & Umrah</option>
-<option>Tourism Package</option>
-<option>Other Enquiry</option>
+<option value="Domestic Flight Booking">Domestic Flight Booking</option>
+<option value="International Flight Booking">International Flight Booking</option>
+<option value="Hotel Reservation">Hotel Reservation</option>
+<option value="Visa Assistance">Visa Assistance</option>
+<option value="Hajj & Umrah">Hajj & Umrah</option>
+<option value="Tourism Package">Tourism Package</option>
+<option value="Airport Pickup">Airport Pickup</option>
+<option value="Travel Consultation">Travel Consultation</option>
+<option value="Other Enquiry">Other Enquiry</option>
 </select>
+
+<div class="price-box" id="priceBox">
+Temporary Assistance Charge:
+<strong id="servicePrice">₦0</strong>
+<p class="note" id="priceDescription"></p>
+</div>
 
 <label>Travel Date (If Applicable)</label>
 <input type="date" id="date">
@@ -165,21 +216,55 @@ Our team will contact you for confirmation.
 <label>Additional Details</label>
 <textarea id="details"></textarea>
 
+<div class="payment-box">
+
+<h3>Payment Methods</h3>
+
 <p class="note">
-For your security, do not enter your full NIN,
-BVN, OTP, bank PIN or password.
-Final quotation will be confirmed before payment.
+Choose your preferred payment method when our secure payment system becomes available.
 </p>
 
-<button type="submit">
-SEND BOOKING REQUEST ON WHATSAPP
+<div class="payment-option">
+<strong>Bank Transfer</strong><br>
+<span class="coming-soon">COMING SOON</span>
+<p class="note">
+Company bank account details will be provided after official payment setup.
+</p>
+</div>
+
+<div class="payment-option">
+<strong>Debit / Credit Card</strong><br>
+<span class="coming-soon">COMING SOON</span>
+<p class="note">
+Secure card payment will be available after payment gateway integration.
+</p>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>Important Customer Information</strong><br>
+The displayed amount is a temporary JIJASAM service assistance charge.
+Flight tickets, hotel costs, visa fees, official government charges and other third-party costs are separate.
+
+Final quotation will be confirmed before payment.
+
+Please do not send money to any personal account or unofficial account claiming to represent JIJASAM ENTERPRISE NIG LTD.
+</div>
+
+<p class="note">
+For your security, never enter your full NIN, BVN, OTP, bank PIN or password.
+</p>
+
+<button type="submit" id="submitButton" disabled>
+BOOKING SUBMISSION — COMING SOON
 </button>
 
-</form>
-
-<p class="note">
-After WhatsApp opens, press SEND to deliver your request.
+<p class="note" style="text-align:center;">
+Online booking submission and payment are temporarily unavailable while our official payment system is being prepared.
 </p>
+
+</form>
 
 <a class="back" href="index.html">← Back to Homepage</a>
 
@@ -193,76 +278,65 @@ jijasamenterprisenigltd@gmail.com
 </footer>
 
 <script>
-document.getElementById("bookingForm")
-.addEventListener("submit", async function(e) {
 
-    e.preventDefault();
+const prices = {
+    "Domestic Flight Booking": 3000,
+    "International Flight Booking": 5000,
+    "Hotel Reservation": 3000,
+    "Visa Assistance": 10000,
+    "Hajj & Umrah": 15000,
+    "Tourism Package": 10000,
+    "Airport Pickup": 3000,
+    "Travel Consultation": 3000
+};
 
-    const button = this.querySelector("button[type='submit']");
-    button.disabled = true;
-    button.textContent = "Submitting...";
+const serviceSelect = document.getElementById("service");
+const priceBox = document.getElementById("priceBox");
+const servicePrice = document.getElementById("servicePrice");
+const priceDescription = document.getElementById("priceDescription");
 
-    const booking = {
-        name: document.getElementById("name").value,
-        phone: document.getElementById("phone").value,
-        email: document.getElementById("email").value,
-        service: document.getElementById("service").value,
-        travel_date: document.getElementById("date").value,
-        destination: document.getElementById("destination").value,
-        details: document.getElementById("details").value
-    };
+serviceSelect.addEventListener("change", function() {
 
-    try {
-        const response = await fetch("/api/bookings", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(booking)
-        });
+    const selectedService = this.value;
 
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "Booking failed");
-        }
-
-        const fields = [
-            "NEW BOOKING REQUEST - JIJASAM ENTERPRISE",
-            "",
-            "Reference: " + result.booking_reference,
-            "Name: " + booking.name,
-            "Phone: " + booking.phone,
-            "Email: " + booking.email,
-            "Service: " + booking.service,
-            "Date: " + booking.travel_date,
-            "Destination: " + booking.destination,
-            "Details: " + booking.details
-        ];
-
-        const message = encodeURIComponent(fields.join("\n"));
-
-        alert(
-            "Your booking reference is: " +
-            result.booking_reference +
-            ". WhatsApp will open next. Please press SEND."
-        );
-
-        window.open(
-            "https://wa.me/2348113151097?text=" + message,
-            "_blank"
-        );
-
-    } catch (error) {
-        alert("Unable to submit booking. Please try again.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "SEND BOOKING REQUEST ON WHATSAPP";
+    if (!selectedService) {
+        priceBox.style.display = "none";
+        return;
     }
+
+    priceBox.style.display = "block";
+
+    if (selectedService === "Other Enquiry") {
+        servicePrice.textContent = "On Request";
+        priceDescription.textContent =
+        "Please contact our team for a quotation.";
+        return;
+    }
+
+    const amount = prices[selectedService];
+
+    servicePrice.textContent =
+    "₦" + amount.toLocaleString("en-NG");
+
+    priceDescription.textContent =
+    "Temporary JIJASAM assistance charge. Other official and third-party costs are separate.";
+});
+
+// Booking submission remains disabled until official payment
+// integration and server-side payment verification are completed.
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert(
+        "Online booking and payment are not yet available. Please contact JIJASAM ENTERPRISE NIG LTD for enquiries."
+    );
 });
 
 document.getElementById("date").min =
 new Date().toISOString().split("T")[0];
+
 </script>
 
 </body>
