@@ -742,11 +742,23 @@ CHAT WITH US ON WHATSAPP
             <p><strong>Assistant:</strong> Assalamu Alaikum! Welcome to JIJASAM ENTERPRISE. How can I help you today?</p>
         </div>
 
-        <div class="chat-input-area">
-            <input type="text" id="chatInput" placeholder="Type your question...">
-            <button type="button" id="chatSend"
-            aria-label="Send message" title="Send message">➤</button>
-        </div>
+      <div class="chat-input-area">
+
+    <button type="button" id="chatAttach"
+    aria-label="Attach photo" title="Attach photo">📎</button>
+
+    <input type="file" id="chatImageInput"
+    accept="image/*" hidden>
+
+    <input type="text" id="chatInput"
+    placeholder="Type your question...">
+
+    <button type="button" id="chatSend"
+    aria-label="Send message" title="Send message">➤</button>
+
+</div>
+
+<div id="chatImagePreview"></div>  
 
     </div>
 
@@ -882,7 +894,68 @@ const chatBox = document.getElementById("chatBox");
 const chatInput = document.getElementById("chatInput");
 const chatSend = document.getElementById("chatSend");
 const chatClose = document.getElementById("chatClose");
+// JIJASAM CHAT PHOTO ATTACHMENT
+const chatAttach = document.getElementById("chatAttach");
+const chatImageInput = document.getElementById("chatImageInput");
+const chatImagePreview = document.getElementById("chatImagePreview");
 
+let selectedChatImageURL = null;
+
+chatAttach.addEventListener("click", function() {
+    chatImageInput.click();
+});
+
+chatImageInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image must not exceed 5MB.");
+        this.value = "";
+        return;
+    }
+
+    if (selectedChatImageURL) {
+        URL.revokeObjectURL(selectedChatImageURL);
+    }
+
+    selectedChatImageURL = URL.createObjectURL(file);
+
+    chatImagePreview.replaceChildren();
+
+    const image = document.createElement("img");
+    image.src = selectedChatImageURL;
+    image.alt = "Selected photo";
+
+    image.style.maxWidth = "100px";
+    image.style.maxHeight = "100px";
+    image.style.borderRadius = "8px";
+    image.style.objectFit = "cover";
+
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = "✕";
+    cancel.style.width = "35px";
+    cancel.style.margin = "5px";
+    cancel.style.padding = "5px";
+
+    cancel.addEventListener("click", function() {
+        URL.revokeObjectURL(selectedChatImageURL);
+        selectedChatImageURL = null;
+        chatImagePreview.replaceChildren();
+        chatImageInput.value = "";
+    });
+
+    chatImagePreview.append(image, cancel);
+});
 chatClose.addEventListener("click", function() {
     chatBox.style.display = "none";
 });
