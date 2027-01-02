@@ -734,62 +734,187 @@ CHAT WITH US ON WHATSAPP
     <div class="chat-box" id="chatBox">
 
         <div class="chat-header">
-            <span>JIJASAM AI ASSISTANT</span>
-            <button type="button" class="chat-close" id="chatClose">✕</button>
-        </div>
+          // JIJASAM AI ASSISTANT
+const chatToggle = document.getElementById("chatToggle");
+const chatBox = document.getElementById("chatBox");
+const chatInput = document.getElementById("chatInput");
+const chatSend = document.getElementById("chatSend");
+const chatClose = document.getElementById("chatClose");
+const chatMessages = document.getElementById("chatMessages");
 
-        <div class="chat-messages" id="chatMessages">
-            <p><strong>Assistant:</strong> Assalamu Alaikum! Welcome to JIJASAM ENTERPRISE. How can I help you today?</p>
-        </div>
+const chatAttach = document.getElementById("chatAttach");
+const chatImageInput = document.getElementById("chatImageInput");
+const chatImagePreview = document.getElementById("chatImagePreview");
 
-      <div class="chat-input-area">
+let selectedChatImageURL = null;
 
-    <button type="button" id="chatAttach"
-    aria-label="Attach photo" title="Attach photo">📎</button>
+// Open photo selection
+chatAttach.addEventListener("click", function() {
+    chatImageInput.click();
+});
 
-    <input type="file" id="chatImageInput"
-    accept="image/*" hidden>
+// Preview selected photo
+chatImageInput.addEventListener("change", function() {
+    const file = this.files[0];
 
-    <input type="text" id="chatInput"
-    placeholder="Type your question...">
+    if (!file) return;
 
-    <button type="button" id="chatSend"
-    aria-label="Send message" title="Send message">➤</button>
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        this.value = "";
+        return;
+    }
 
-</div>
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image must not exceed 5MB.");
+        this.value = "";
+        return;
+    }
 
-<div id="chatImagePreview"></div>  
+    if (selectedChatImageURL) {
+        URL.revokeObjectURL(selectedChatImageURL);
+    }
 
-    </div>
+    selectedChatImageURL = URL.createObjectURL(file);
+    chatImagePreview.replaceChildren();
 
-    <button type="button" class="chat-toggle" id="chatToggle">
-        💬 Chat with us
-    </button>
+    const image = document.createElement("img");
+    image.src = selectedChatImageURL;
+    image.alt = "Selected photo";
+    image.style.maxWidth = "100px";
+    image.style.maxHeight = "100px";
+    image.style.borderRadius = "8px";
 
-</div>
-    
-<footer>
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = "✕";
+    cancel.style.width = "35px";
+    cancel.style.margin = "5px";
+    cancel.style.padding = "5px";
 
-<div class="footer-brand">
-JIJASAM ENTERPRISE NIG LTD
-</div>
+    cancel.addEventListener("click", function() {
+        URL.revokeObjectURL(selectedChatImageURL);
+        selectedChatImageURL = null;
+        chatImagePreview.replaceChildren();
+        chatImageInput.value = "";
+    });
 
-Your Journey, Our Expert Guidance.<br>
+    chatImagePreview.append(image, cancel);
+});
 
-Phone: 08029088874<br>
+// Close and open chat
+chatClose.addEventListener("click", function() {
+    chatBox.style.display = "none";
+});
 
-Email: jijasamenterprisenigltd@gmail.com
+chatToggle.addEventListener("click", function() {
+    chatBox.style.display =
+        chatBox.style.display === "block" ? "none" : "block";
+});
 
-<p>
-<a href="Privacy.html">Privacy Policy</a> |
-<a href="Terms.html">Terms & Conditions</a> |
-<a href="#home">Back to Top</a>
-</p><p>
-© 2026 JIJASAM ENTERPRISE NIG LTD.
-All Rights Reserved.
-</p>
+// Send message and photo preview
+function sendChatMessage() {
 
-</footer>
+    const originalText = chatInput.value.trim();
+    const message = originalText.toLowerCase();
+    const imageFile = chatImageInput.files[0];
+
+    if (!originalText && !imageFile) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.style.margin = "10px";
+    userMessage.style.padding = "10px";
+    userMessage.style.background = "#eaf2f8";
+    userMessage.style.borderRadius = "10px";
+
+    if (originalText) {
+        const text = document.createElement("p");
+        text.textContent = "You: " + originalText;
+        userMessage.appendChild(text);
+    }
+
+    if (imageFile) {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(imageFile);
+        image.alt = "Photo sent in chat";
+        image.style.maxWidth = "180px";
+        image.style.maxHeight = "180px";
+        image.style.borderRadius = "8px";
+        image.style.display = "block";
+
+        userMessage.appendChild(image);
+    }
+
+    chatMessages.appendChild(userMessage);
+
+    if (selectedChatImageURL) {
+        URL.revokeObjectURL(selectedChatImageURL);
+        selectedChatImageURL = null;
+    }
+
+    chatImagePreview.replaceChildren();
+    chatImageInput.value = "";
+    chatInput.value = "";
+
+    if (!message) {
+        const reply = document.createElement("p");
+        reply.textContent =
+            "JIJASAM Assistant: Na ga hoton da ka saka. Amma har yanzu ba a haɗa AI da zai karanta hotuna ba.";
+        chatMessages.appendChild(reply);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return;
+    }
+
+    let answer = "";
+
+    if (message.includes("hello") || message.includes("hi") || message.includes("sannu") || message.includes("assalamu")) {
+        answer = "Assalamu Alaikum! Welcome to JIJASAM ENTERPRISE NIG LTD. Barka da zuwa! How may we assist you?";
+    }
+    else if (message.includes("flight") || message.includes("jirgin sama") || message.includes("tikiti")) {
+        answer = "We provide domestic and international flight booking assistance. Muna taimakawa wajen neman da yin booking na tikitin jirgin sama. Visit our Book a Service page for details.";
+    }
+    else if (message.includes("visa") || message.includes("biza")) {
+        answer = "We provide visa information and application assistance. Visa approval is decided by the relevant embassy or authority.";
+    }
+    else if (message.includes("hajj") || message.includes("umrah") || message.includes("umara") || message.includes("hajji")) {
+        answer = "We provide Hajj and Umrah travel guidance and assistance through appropriate arrangements.";
+    }
+    else if (message.includes("hotel") || message.includes("otal")) {
+        answer = "We assist with hotel search and reservations.";
+    }
+    else if (message.includes("nin") || message.includes("bvn")) {
+        answer = "We provide information and assistance on selected NIN and BVN services, subject to official authorization. Kada ka turo cikakken NIN, BVN, OTP ko PIN ta nan.";
+    }
+    else if (message.includes("price") || message.includes("cost") || message.includes("farashi") || message.includes("nawa")) {
+        answer = "You can view our temporary service charges on the Our Prices page. Final quotation will be provided before payment.";
+    }
+    else if (message.includes("contact") || message.includes("whatsapp") || message.includes("lamba") || message.includes("waya")) {
+        answer = "Contact JIJASAM ENTERPRISE on WhatsApp: +2348113151097 or Phone: 08029088874.";
+    }
+    else if (message.includes("book") || message.includes("booking")) {
+        answer = "Please visit our Book a Service page to select your preferred service.";
+    }
+    else {
+        answer = "Thank you for contacting JIJASAM ENTERPRISE. Please ask about our flight, hotel, visa, Hajj and Umrah, tourism, or NIN/BVN assistance services. Za ka iya tambaya da Hausa ko Turanci. WhatsApp: +2348113151097.";
+    }
+
+    const reply = document.createElement("p");
+    reply.textContent = "JIJASAM Assistant: " + answer;
+    chatMessages.appendChild(reply);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Send button
+chatSend.addEventListener("click", sendChatMessage);
+
+// Send using Enter key
+chatInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendChatMessage();
+    }
+});  
 
 <script>
    
