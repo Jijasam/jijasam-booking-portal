@@ -818,22 +818,54 @@ chatToggle.addEventListener("click", function() {
 });
 
 function sendChatMessage() {
-    const message = chatInput.value.trim();
+const message = chatInput.value.trim().toLowerCase();
 
-    if (!message) return;
+if (!message) return;
 
-    const userMessage = document.createElement("p");
-    userMessage.textContent = "You: " + message;
-    chatMessages.appendChild(userMessage);
+const userMessage = document.createElement("p");
+userMessage.textContent = "You: " + chatInput.value.trim();
+chatMessages.appendChild(userMessage);
 
-    const reply = document.createElement("p");
-    reply.textContent =
-        "JIJASAM Assistant: Thank you for contacting us. Please choose one of our services or contact our support team on WhatsApp for further assistance.";
+let answer = "";
 
-    chatMessages.appendChild(reply);
+if (message.includes("hello") || message.includes("hi") || message.includes("sannu") || message.includes("assalamu")) {
+    answer = "Assalamu Alaikum! Welcome to JIJASAM ENTERPRISE NIG LTD. Barka da zuwa! How may we assist you?";
+}
+else if (message.includes("flight") || message.includes("jirgin sama") || message.includes("tikiti")) {
+    answer = "We provide domestic and international flight booking assistance. Muna taimakawa wajen neman da yin booking na tikitin jirgin sama. Visit our Book a Service page for details.";
+}
+else if (message.includes("visa") || message.includes("biza")) {
+    answer = "We provide visa information and application assistance. Muna taimakawa da bayanai da jagoranci kan neman visa. Visa approval is decided by the relevant embassy or authority.";
+}
+else if (message.includes("hajj") || message.includes("umrah") || message.includes("umara") || message.includes("hajji")) {
+    answer = "We provide Hajj and Umrah travel guidance and assistance through appropriate arrangements. Muna taimakawa da jagoranci kan shirye-shiryen Hajji da Umrah.";
+}
+else if (message.includes("hotel") || message.includes("otal")) {
+    answer = "We assist with hotel search and reservations. Muna taimakawa wajen neman otal da yin reservation.";
+}
+else if (message.includes("nin") || message.includes("bvn")) {
+    answer = "We provide information and assistance on selected NIN and BVN services, subject to official authorization. Kada ka turo cikakken NIN, BVN, OTP ko PIN ta nan.";
+}
+else if (message.includes("price") || message.includes("cost") || message.includes("farashi") || message.includes("nawa")) {
+    answer = "You can view our temporary service charges on the Our Prices page. Za ka iya duba farashin wucin-gadi a shafin Our Prices. Final quotation will be provided before payment.";
+}
+else if (message.includes("contact") || message.includes("whatsapp") || message.includes("lamba") || message.includes("waya")) {
+    answer = "Contact JIJASAM ENTERPRISE on WhatsApp: +2348113151097 or Phone: 08029088874. Muna nan don taimaka maka.";
+}
+else if (message.includes("book") || message.includes("booking") || message.includes("yaya zan yi booking")) {
+    answer = "Please visit our Book a Service page to select your preferred service. Don yin booking, shiga shafin Book a Service.";
+}
+else {
+    answer = "Thank you for contacting JIJASAM ENTERPRISE. Please ask about our flight, hotel, visa, Hajj and Umrah, tourism, or NIN/BVN assistance services. Za ka iya tambaya da Hausa ko Turanci. For further assistance, contact us on WhatsApp: +2348113151097.";
+}
 
-    chatInput.value = "";
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+const reply = document.createElement("p");
+reply.textContent = "JIJASAM Assistant: " + answer;
+chatMessages.appendChild(reply);
+
+chatInput.value = "";
+chatMessages.scrollTop = chatMessages.scrollHeight;
+
 }
 
 chatSend.addEventListener("click", sendChatMessage);
