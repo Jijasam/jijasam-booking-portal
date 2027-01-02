@@ -965,19 +965,7 @@ chatToggle.addEventListener("click", function() {
         chatBox.style.display === "block" ? "none" : "block";
 });
 
-function sendChatMessage() {
-const message = chatInput.value.trim().toLowerCase();
-
-if (!message) return;
-
-const userMessage = document.createElement("p");
-userMessage.textContent = "You: " + chatInput.value.trim();
-chatMessages.appendChild(userMessage);
-
-let answer = "";
-
-if (message.includes("hello") || message.includes("hi") || message.includes("sannu") || message.includes("assalamu")) {
-    answer = "Assalamu Alaikum! Welcome to JIJASAM ENTERPRISE NIG LTD. Barka da zuwa! How may we assist you?";
+const chatMessages = document.getElementById("chatMessages");
 }
 else if (message.includes("flight") || message.includes("jirgin sama") || message.includes("tikiti")) {
     answer = "We provide domestic and international flight booking assistance. Muna taimakawa wajen neman da yin booking na tikitin jirgin sama. Visit our Book a Service page for details.";
