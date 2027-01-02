@@ -870,7 +870,11 @@ const chatToggle = document.getElementById("chatToggle");
 const chatBox = document.getElementById("chatBox");
 const chatInput = document.getElementById("chatInput");
 const chatSend = document.getElementById("chatSend");
-const chatMessages = document.getElementById("chatMessages");
+const chatClose = document.getElementById("chatClose");
+
+chatClose.addEventListener("click", function() {
+    chatBox.style.display = "none";
+});
 
 chatToggle.addEventListener("click", function() {
     chatBox.style.display =
