@@ -521,15 +521,22 @@ BOOK A SERVICE
 .chat-header {
     background: #0b1f3a;
     color: #fff;
-    padding: 13px;
+    padding: 15px;
     font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.chat-messages {
-    height: 245px;
-    overflow-y: auto;
-    padding: 12px;
-    font-size: 14px;
+.chat-header .chat-close {
+    width: auto;
+    margin: 0;
+    padding: 4px 10px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
 }
 
 .chat-input-area {
@@ -560,7 +567,48 @@ BOOK A SERVICE
     font-size: 14px;
     cursor: pointer;
     font-weight: bold;
-}
+}/* JIJASAM MOBILE FULL-SCREEN CHAT */
+@media (max-width: 600px) {
+
+    .chat-box {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+        display: none;
+        flex-direction: column;
+        z-index: 10000;
+    }
+
+    .chat-box[style*="display: block"] {
+        display: flex !important;
+    }
+
+    .chat-header {
+        flex: 0 0 auto;
+        padding: 16px;
+    }
+
+    .chat-messages {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .chat-input-area {
+        flex: 0 0 auto;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .chat-toggle {
+        z-index: 9999;
+    }
 </style>
 
 <h2 class="gallery-heading">Explore the World with JIJASAM</h2>
@@ -675,8 +723,9 @@ CHAT WITH US ON WHATSAPP
 <!-- JIJASAM AI ASSISTANT --><div class="chat-widget"><div class="chat-box" id="chatBox">
 
     <div class="chat-header">
-        JIJASAM AI ASSISTANT
-    </div>
+    <span>JIJASAM AI ASSISTANT</span>
+    <button type="button" class="chat-close" id="chatClose">✕</button>
+</div>
 
     <div class="chat-messages" id="chatMessages">
         <p><strong>Assistant:</strong> Assalamu Alaikum! Welcome to JIJASAM ENTERPRISE. How can I help you today?</p>
