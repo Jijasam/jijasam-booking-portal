@@ -781,6 +781,43 @@ navLinks.querySelectorAll("a").forEach(function(link) {
         navLinks.classList.remove("show");
         menuToggle.setAttribute("aria-expanded", "false");
     });
+});// JIJASAM AI ASSISTANT
+const chatToggle = document.getElementById("chatToggle");
+const chatBox = document.getElementById("chatBox");
+const chatInput = document.getElementById("chatInput");
+const chatSend = document.getElementById("chatSend");
+const chatMessages = document.getElementById("chatMessages");
+
+chatToggle.addEventListener("click", function() {
+    chatBox.style.display =
+        chatBox.style.display === "block" ? "none" : "block";
+});
+
+function sendChatMessage() {
+    const message = chatInput.value.trim();
+
+    if (!message) return;
+
+    const userMessage = document.createElement("p");
+    userMessage.textContent = "You: " + message;
+    chatMessages.appendChild(userMessage);
+
+    const reply = document.createElement("p");
+    reply.textContent =
+        "JIJASAM Assistant: Thank you for contacting us. Please choose one of our services or contact our support team on WhatsApp for further assistance.";
+
+    chatMessages.appendChild(reply);
+
+    chatInput.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+chatSend.addEventListener("click", sendChatMessage);
+
+chatInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendChatMessage();
+    }
 });
 </script>
 
